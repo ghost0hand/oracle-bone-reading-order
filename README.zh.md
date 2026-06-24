@@ -49,8 +49,22 @@ FastAPI 后端
 
 ## 快速开始
 
-### 后端
+### 一键启动（推荐）
 
+```bat
+start.bat
+```
+
+使用 [PM2](https://pm2.keymetrics.io/) 同时启动前后端，自动安装 PM2 和 npm 依赖。
+
+停止服务：
+```bat
+stop.bat
+```
+
+### 手动启动
+
+**后端：**
 ```bash
 cd backend
 pip install -r requirements.txt
@@ -59,8 +73,7 @@ python main.py
 
 服务默认运行在 `http://localhost:8000`。
 
-### 前端
-
+**前端：**
 ```bash
 cd frontend
 npm install

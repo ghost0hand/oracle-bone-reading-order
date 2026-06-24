@@ -49,8 +49,17 @@ FastAPI Backend
 
 ## Quick Start
 
-### Backend
+### One-Click Start (Windows)
 
+```bat
+start.bat
+```
+
+This uses [PM2](https://pm2.keymetrics.io/) to run both services concurrently. It automatically installs PM2 and npm dependencies if missing.
+
+### Manual Start
+
+**Backend:**
 ```bash
 cd backend
 pip install -r requirements.txt
@@ -59,8 +68,7 @@ python main.py
 
 Server runs at `http://localhost:8000` by default.
 
-### Frontend
-
+**Frontend:**
 ```bash
 cd frontend
 npm install
