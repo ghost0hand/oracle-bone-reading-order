@@ -1,0 +1,487 @@
+[
+  {
+    "id": "4pz6izsjbm",
+    "text": "򲆽馬",
+    "chars": [
+      {
+        "char": "򲆽",
+        "fonts": [
+          "seal-HanaMin.ttf",
+          "seal-MingLiU.ttf",
+          "seal-SimSun.ttf"
+        ]
+      },
+      {
+        "char": "馬",
+        "fonts": [
+          "FSung-m.ttf",
+          "FSung-p.ttf"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tcajwfognx",
+    "text": "򦆺人",
+    "chars": [
+      {
+        "char": "򦆺",
+        "fonts": [
+          "seal-HanaMin.ttf",
+          "seal-MingLiU.ttf",
+          "seal-SimSun.ttf"
+        ]
+      },
+      {
+        "char": "人",
+        "fonts": [
+          "FSung-m.ttf",
+          "FSung-p.ttf"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "js3wik8ej3",
+    "text": "六򽰟",
+    "chars": [
+      {
+        "char": "六",
+        "fonts": [
+          "FSung-m.ttf",
+          "FSung-p.ttf"
+        ]
+      },
+      {
+        "char": "򽰟",
+        "fonts": [
+          "seal-HanaMin.ttf",
+          "seal-MingLiU.ttf",
+          "seal-SimSun.ttf"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "hkwq608ywv",
+    "text": "一𫳅",
+    "chars": [
+      {
+        "char": "一",
+        "fonts": [
+          "FSung-m.ttf",
+          "FSung-p.ttf"
+        ]
+      },
+      {
+        "char": "𫳅",
+        "fonts": [
+          "FSung-2.ttf"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wbs71h9u0v",
+    "text": "二𫳅",
+    "chars": [
+      {
+        "char": "二",
+        "fonts": [
+          "FSung-m.ttf",
+          "FSung-p.ttf"
+        ]
+      },
+      {
+        "char": "𫳅",
+        "fonts": [
+          "FSung-2.ttf"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "g7bwcljlcr",
+    "text": "三𫳅",
+    "chars": [
+      {
+        "char": "三",
+        "fonts": [
+          "FSung-m.ttf",
+          "FSung-p.ttf"
+        ]
+      },
+      {
+        "char": "𫳅",
+        "fonts": [
+          "FSung-2.ttf"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3eds7bimpz",
+    "text": "四𫳅",
+    "chars": [
+      {
+        "char": "四",
+        "fonts": [
+          "FSung-m.ttf",
+          "FSung-p.ttf"
+        ]
+      },
+      {
+        "char": "𫳅",
+        "fonts": [
+          "FSung-2.ttf"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "wanieo2pgb",
+    "text": "五𫳅",
+    "chars": [
+      {
+        "char": "五",
+        "fonts": [
+          "FSung-m.ttf",
+          "FSung-p.ttf"
+        ]
+      },
+      {
+        "char": "𫳅",
+        "fonts": [
+          "FSung-2.ttf"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "6uiexmbvnn",
+    "text": "六𫳅",
+    "chars": [
+      {
+        "char": "六",
+        "fonts": [
+          "FSung-m.ttf",
+          "FSung-p.ttf"
+        ]
+      },
+      {
+        "char": "𫳅",
+        "fonts": [
+          "FSung-2.ttf"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "vx9o5k2lh9",
+    "text": "十𫳅",
+    "chars": [
+      {
+        "char": "十",
+        "fonts": [
+          "FSung-m.ttf",
+          "FSung-p.ttf"
+        ]
+      },
+      {
+        "char": "𫳅",
+        "fonts": [
+          "FSung-2.ttf"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "33cdlwuhk3",
+    "text": "򮩄甲",
+    "chars": [
+      {
+        "char": "򮩄",
+        "fonts": [
+          "seal-HanaMin.ttf",
+          "seal-MingLiU.ttf",
+          "seal-SimSun.ttf"
+        ]
+      },
+      {
+        "char": "甲",
+        "fonts": [
+          "FSung-m.ttf",
+          "FSung-p.ttf"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "40egrp3age",
+    "text": "򳠵甲",
+    "chars": [
+      {
+        "char": "򳠵",
+        "fonts": [
+          "seal-HanaMin.ttf",
+          "seal-MingLiU.ttf",
+          "seal-SimSun.ttf"
+        ]
+      },
+      {
+        "char": "甲",
+        "fonts": [
+          "FSung-m.ttf",
+          "FSung-p.ttf"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "d3afiaj868",
+    "text": "𦟀甲",
+    "chars": [
+      {
+        "char": "𦟀",
+        "fonts": [
+          "FSung-2.ttf"
+        ]
+      },
+      {
+        "char": "甲",
+        "fonts": [
+          "FSung-m.ttf",
+          "FSung-p.ttf"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "3v3c7m9zw6",
+    "text": "子𬚪",
+    "chars": [
+      {
+        "char": "子",
+        "fonts": [
+          "FSung-m.ttf",
+          "FSung-p.ttf"
+        ]
+      },
+      {
+        "char": "𬚪",
+        "fonts": [
+          "FSung-2.ttf"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "nj0e6q17l6",
+    "text": "帚򩁭",
+    "chars": [
+      {
+        "char": "帚",
+        "fonts": [
+          "FSung-m.ttf",
+          "FSung-p.ttf"
+        ]
+      },
+      {
+        "char": "򩁭",
+        "fonts": [
+          "seal-HanaMin.ttf",
+          "seal-MingLiU.ttf",
+          "seal-SimSun.ttf"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "yh03w5s1e4",
+    "text": "亡𡆥",
+    "chars": [
+      {
+        "char": "亡",
+        "fonts": [
+          "FSung-m.ttf",
+          "FSung-p.ttf"
+        ]
+      },
+      {
+        "char": "𡆥",
+        "fonts": [
+          "FSung-2.ttf"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "10ks4fwqs8",
+    "text": "亡󂙇",
+    "chars": [
+      {
+        "char": "亡",
+        "fonts": [
+          "FSung-m.ttf",
+          "FSung-p.ttf"
+        ]
+      },
+      {
+        "char": "󂙇",
+        "fonts": [
+          "seal-HanaMin.ttf",
+          "seal-MingLiU.ttf",
+          "seal-SimSun.ttf"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "urvj2y2gib",
+    "text": "有𡆥",
+    "chars": [
+      {
+        "char": "有",
+        "fonts": [
+          "FSung-m.ttf",
+          "FSung-p.ttf"
+        ]
+      },
+      {
+        "char": "𡆥",
+        "fonts": [
+          "FSung-2.ttf"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "s51jhbfivi",
+    "text": "有󂙇",
+    "chars": [
+      {
+        "char": "有",
+        "fonts": [
+          "FSung-m.ttf",
+          "FSung-p.ttf"
+        ]
+      },
+      {
+        "char": "󂙇",
+        "fonts": [
+          "seal-HanaMin.ttf",
+          "seal-MingLiU.ttf",
+          "seal-SimSun.ttf"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "ozlj879y4f",
+    "text": "小𫳅",
+    "chars": [
+      {
+        "char": "小",
+        "fonts": [
+          "FSung-m.ttf",
+          "FSung-p.ttf"
+        ]
+      },
+      {
+        "char": "𫳅",
+        "fonts": [
+          "FSung-2.ttf"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "94bulgb63z",
+    "text": "小򦶉",
+    "chars": [
+      {
+        "char": "小",
+        "fonts": [
+          "FSung-m.ttf",
+          "FSung-p.ttf"
+        ]
+      },
+      {
+        "char": "򦶉",
+        "fonts": [
+          "seal-HanaMin.ttf",
+          "seal-MingLiU.ttf",
+          "seal-SimSun.ttf"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "y0mbj8p4n8",
+    "text": "小𢅜",
+    "chars": [
+      {
+        "char": "小",
+        "fonts": [
+          "FSung-m.ttf",
+          "FSung-p.ttf"
+        ]
+      },
+      {
+        "char": "𢅜",
+        "fonts": [
+          "FSung-2.ttf"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "mmto0f0aee",
+    "text": "不򧄾",
+    "chars": [
+      {
+        "char": "不",
+        "fonts": [
+          "FSung-m.ttf",
+          "FSung-p.ttf"
+        ]
+      },
+      {
+        "char": "򧄾",
+        "fonts": [
+          "seal-HanaMin.ttf",
+          "seal-MingLiU.ttf",
+          "seal-SimSun.ttf"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kvjaqv4fa1",
+    "text": "不򧄾鼄",
+    "chars": [
+      {
+        "char": "不",
+        "fonts": [
+          "FSung-m.ttf",
+          "FSung-p.ttf"
+        ]
+      },
+      {
+        "char": "򧄾",
+        "fonts": [
+          "seal-HanaMin.ttf",
+          "seal-MingLiU.ttf",
+          "seal-SimSun.ttf"
+        ]
+      },
+      {
+        "char": "鼄",
+        "fonts": [
+          "FSung-m.ttf",
+          "FSung-p.ttf"
+        ]
+      }
+    ]
+  }
+]

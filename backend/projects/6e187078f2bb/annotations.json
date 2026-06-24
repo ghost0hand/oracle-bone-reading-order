@@ -1,0 +1,7257 @@
+{
+  "project_id": "6e187078f2bb",
+  "project_name": "上海博物馆",
+  "created_at": "2026-06-05T06:22:35.100638+00:00",
+  "images": {
+    "0.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            74.74359893798828,
+            9.846588134765625,
+            12.873573303222656,
+            22.782772064208984
+          ],
+          "category": "4r0g6bx5rc",
+          "confidence": 0.9415,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 1,
+          "bbox": [
+            43.943965911865234,
+            68.77558135986328,
+            20.00615692138672,
+            35.47831726074219
+          ],
+          "category": "yhwcwu1uot",
+          "confidence": 0.9133,
+          "chain_id": 0,
+          "order_in_chain": 4,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            66.80609893798828,
+            61.63163375854492,
+            20.97632598876953,
+            38.50253677368164
+          ],
+          "category": "5k1l85d8n2",
+          "confidence": 0.9108,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 3,
+          "bbox": [
+            74.81885528564453,
+            35.87122344970703,
+            12.988075256347656,
+            26.719913482666016
+          ],
+          "category": "h0gzv3styy",
+          "confidence": 0.788,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 4,
+          "bbox": [
+            49.709707260131836,
+            32.0181884765625,
+            11.76483154296875,
+            32.00275421142578
+          ],
+          "category": "jbgbxt897u",
+          "confidence": 0.3563,
+          "chain_id": 0,
+          "order_in_chain": 3,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          4,
+          1
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "chains": [
+        [
+          0,
+          3,
+          2,
+          4,
+          1
+        ]
+      ]
+    },
+    "1.jpg": {
+      "pre_annotated": true,
+      "user_modified": true,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            77.4684066772461,
+            20.494386672973633,
+            23.302268981933594,
+            32.41520118713379
+          ],
+          "category": "a1lmo1xxj5",
+          "confidence": 0.8659,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 1,
+          "bbox": [
+            54.735355377197266,
+            67.35771942138672,
+            23.464786529541016,
+            39.351829528808594
+          ],
+          "category": "hftl4m18q0",
+          "confidence": 0.8579,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            85.0,
+            63.0,
+            25.0,
+            48.0
+          ],
+          "category": "7gvythc7mi",
+          "confidence": 0.7934,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "chains": [
+        [
+          0,
+          2,
+          1
+        ]
+      ]
+    },
+    "2.jpg": {
+      "pre_annotated": true,
+      "user_modified": true,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            147.7937774658203,
+            120.28494262695312,
+            23.236251831054688,
+            37.05322265625
+          ],
+          "category": "fmdym8mxmv",
+          "confidence": 0.8923,
+          "chain_id": 1,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            150.9598846435547,
+            172.9533233642578,
+            29.470428466796875,
+            23.58172607421875
+          ],
+          "category": "8gxzzbv7w8",
+          "confidence": 0.7529,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 2,
+          "bbox": [
+            150.0,
+            103.0,
+            21.0,
+            15.0
+          ],
+          "category": "8gxzzbv7w8",
+          "confidence": 0.6764,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        }
+      ],
+      "edges": [
+        [
+          2,
+          0
+        ]
+      ],
+      "chains": [
+        [
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ]
+    },
+    "3.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [],
+      "edges": [],
+      "chains": []
+    },
+    "4.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            67.03203582763672,
+            34.62503433227539,
+            22.44054412841797,
+            42.028873443603516
+          ],
+          "category": "iuouekyjwj",
+          "confidence": 0.9265,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            39.33818435668945,
+            12.117539405822754,
+            21.134750366210938,
+            37.77146816253662
+          ],
+          "category": "rzfokwkc7a",
+          "confidence": 0.8718,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 2,
+          "bbox": [
+            29.359113693237305,
+            53.83982467651367,
+            15.05125617980957,
+            23.183055877685547
+          ],
+          "category": "h0gzv3styy",
+          "confidence": 0.862,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 3,
+          "bbox": [
+            31.502367973327637,
+            78.00505065917969,
+            21.15519428253174,
+            22.798316955566406
+          ],
+          "category": "lp8x647qo2",
+          "confidence": 0.8129,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 4,
+          "bbox": [
+            53.05756759643555,
+            78.29625701904297,
+            13.24489974975586,
+            18.360809326171875
+          ],
+          "category": "h0gzv3styy",
+          "confidence": 0.76,
+          "chain_id": 1,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 5,
+          "bbox": [
+            86.83541107177734,
+            83.92023468017578,
+            19.243606567382812,
+            12.300315856933594
+          ],
+          "category": "8gxzzbv7w8",
+          "confidence": 0.571,
+          "chain_id": 2,
+          "order_in_chain": 0,
+          "is_head": true
+        }
+      ],
+      "edges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "chains": [
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          5
+        ]
+      ]
+    },
+    "5.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            36.96297836303711,
+            143.3555908203125,
+            31.939090728759766,
+            34.59407043457031
+          ],
+          "category": "qmvfvw99v9",
+          "confidence": 0.8732,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 1,
+          "bbox": [
+            39.66675853729248,
+            187.24050903320312,
+            25.556618690490723,
+            56.494117736816406
+          ],
+          "category": "1wismy95hz",
+          "confidence": 0.8619,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            76.5728988647461,
+            149.15261840820312,
+            24.40581512451172,
+            75.10748291015625
+          ],
+          "category": "xkubtjk815",
+          "confidence": 0.8281,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "chains": [
+        [
+          0,
+          1,
+          2
+        ]
+      ]
+    },
+    "6.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            62.611690521240234,
+            130.2643280029297,
+            26.569133758544922,
+            55.803741455078125
+          ],
+          "category": "7grlc2aopw",
+          "confidence": 0.9124,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 1,
+          "bbox": [
+            22.572675704956055,
+            134.2731237411499,
+            28.8681697845459,
+            51.37971591949463
+          ],
+          "category": "ghln7uplih",
+          "confidence": 0.585,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            22.841374397277832,
+            188.90489959716797,
+            26.27553081512451,
+            13.095100402832031
+          ],
+          "category": "7gvythc7mi",
+          "confidence": 0.1468,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 3,
+          "bbox": [
+            57.555641174316406,
+            190.39974975585938,
+            29.595306396484375,
+            11.600250244140625
+          ],
+          "category": "jgofpoxdpd",
+          "confidence": 0.118,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          3
+        ]
+      ],
+      "chains": [
+        [
+          0,
+          3,
+          1
+        ],
+        [
+          2
+        ]
+      ]
+    },
+    "7.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            99.8460693359375,
+            87.53701782226562,
+            16.784461975097656,
+            20.96368408203125
+          ],
+          "category": "tx3m8otqgw",
+          "confidence": 0.3668,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        }
+      ],
+      "edges": [],
+      "chains": [
+        [
+          0
+        ]
+      ]
+    },
+    "8.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            72.2432632446289,
+            42.4683723449707,
+            35.35907745361328,
+            30.051090240478516
+          ],
+          "category": "p77d58vew4",
+          "confidence": 0.9115,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            64.4687271118164,
+            73.66128540039062,
+            39.18218994140625,
+            89.47488403320312
+          ],
+          "category": "66iowpdbuc",
+          "confidence": 0.9058,
+          "chain_id": 0,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            109.29427337646484,
+            47.5944242477417,
+            32.508506774902344,
+            80.09879779815674
+          ],
+          "category": "1wismy95hz",
+          "confidence": 0.7681,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 3,
+          "bbox": [
+            70.84864807128906,
+            234.49484252929688,
+            37.31053924560547,
+            74.39755249023438
+          ],
+          "category": "66iowpdbuc",
+          "confidence": 0.8713,
+          "chain_id": 1,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 4,
+          "bbox": [
+            118.78694152832031,
+            183.85379028320312,
+            33.33367919921875,
+            89.23361206054688
+          ],
+          "category": "1wismy95hz",
+          "confidence": 0.8621,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 5,
+          "bbox": [
+            81.34809875488281,
+            198.64646911621094,
+            31.797897338867188,
+            27.304473876953125
+          ],
+          "category": "8gxzzbv7w8",
+          "confidence": 0.8477,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 6,
+          "bbox": [
+            122.43994140625,
+            364.6330871582031,
+            27.443099975585938,
+            69.93524169921875
+          ],
+          "category": "1wismy95hz",
+          "confidence": 0.9518,
+          "chain_id": 2,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 7,
+          "bbox": [
+            81.63367462158203,
+            375.0806579589844,
+            30.303543090820312,
+            78.04351806640625
+          ],
+          "category": "66iowpdbuc",
+          "confidence": 0.9192,
+          "chain_id": 2,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 8,
+          "bbox": [
+            75.08056640625,
+            355.42193603515625,
+            40.96160888671875,
+            15.578887939453125
+          ],
+          "category": "jrzjjh3g1r",
+          "confidence": 0.7666,
+          "chain_id": 2,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 9,
+          "bbox": [
+            75.60555267333984,
+            546.2576293945312,
+            38.354881286621094,
+            55.70843505859375
+          ],
+          "category": "nptkahm6a5",
+          "confidence": 0.9029,
+          "chain_id": 3,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 10,
+          "bbox": [
+            54.0648307800293,
+            542.076904296875,
+            23.49930191040039,
+            60.0172119140625
+          ],
+          "category": "jjm889wxay",
+          "confidence": 0.8503,
+          "chain_id": 3,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 11,
+          "bbox": [
+            76.27946472167969,
+            605.6858520507812,
+            29.2977294921875,
+            21.80816650390625
+          ],
+          "category": "l7cyvm7kbt",
+          "confidence": 0.7523,
+          "chain_id": 3,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 12,
+          "bbox": [
+            43.27157974243164,
+            604.6612548828125,
+            34.79470443725586,
+            49.6295166015625
+          ],
+          "category": "mfe79ij88l",
+          "confidence": 0.6134,
+          "chain_id": 3,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 13,
+          "bbox": [
+            46.29436111450195,
+            693.72607421875,
+            43.60054397583008,
+            65.00677490234375
+          ],
+          "category": "nptkahm6a5",
+          "confidence": 0.9352,
+          "chain_id": 4,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 14,
+          "bbox": [
+            42.88138294219971,
+            756.3655090332031,
+            40.11276912689209,
+            49.23521423339844
+          ],
+          "category": "z0pbcna9kk",
+          "confidence": 0.6361,
+          "chain_id": 4,
+          "order_in_chain": 1,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          13,
+          14
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          11,
+          10
+        ],
+        [
+          8,
+          7
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          9,
+          11
+        ],
+        [
+          10,
+          12
+        ]
+      ],
+      "chains": [
+        [
+          2,
+          4,
+          0,
+          1
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          6,
+          8,
+          7
+        ],
+        [
+          9,
+          11,
+          10,
+          12
+        ],
+        [
+          13,
+          14
+        ]
+      ]
+    },
+    "9.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            92.33354187011719,
+            17.85568618774414,
+            26.704200744628906,
+            40.58042526245117
+          ],
+          "category": "d15m8dd17h",
+          "confidence": 0.9671,
+          "chain_id": 0,
+          "order_in_chain": 6,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            112.77974700927734,
+            141.28453063964844,
+            53.14472198486328,
+            61.623687744140625
+          ],
+          "category": "70yhyiaqrl",
+          "confidence": 0.9574,
+          "chain_id": 0,
+          "order_in_chain": 9,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            100.49702453613281,
+            95.83501434326172,
+            37.910614013671875,
+            47.45769500732422
+          ],
+          "category": "zr3h63w2fy",
+          "confidence": 0.9335,
+          "chain_id": 0,
+          "order_in_chain": 8,
+          "is_head": false
+        },
+        {
+          "id": 3,
+          "bbox": [
+            25.392560958862305,
+            107.34087371826172,
+            36.00833702087402,
+            51.999855041503906
+          ],
+          "category": "4r0g6bx5rc",
+          "confidence": 0.9096,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 4,
+          "bbox": [
+            58.719696044921875,
+            87.85501098632812,
+            34.24156188964844,
+            55.34263610839844
+          ],
+          "category": "1s5t2e9cdw",
+          "confidence": 0.9096,
+          "chain_id": 0,
+          "order_in_chain": 4,
+          "is_head": false
+        },
+        {
+          "id": 5,
+          "bbox": [
+            64.32550048828125,
+            39.37628173828125,
+            26.794166564941406,
+            44.589927673339844
+          ],
+          "category": "dhewuxyotl",
+          "confidence": 0.9009,
+          "chain_id": 0,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 6,
+          "bbox": [
+            90.11259460449219,
+            57.355743408203125,
+            37.079925537109375,
+            35.576194763183594
+          ],
+          "category": "w8l90of6xz",
+          "confidence": 0.8974,
+          "chain_id": 0,
+          "order_in_chain": 7,
+          "is_head": false
+        },
+        {
+          "id": 7,
+          "bbox": [
+            69.01947784423828,
+            138.15438842773438,
+            42.28010559082031,
+            58.209869384765625
+          ],
+          "category": "7e0bc7s6s0",
+          "confidence": 0.8551,
+          "chain_id": 0,
+          "order_in_chain": 5,
+          "is_head": false
+        },
+        {
+          "id": 8,
+          "bbox": [
+            30.833770751953125,
+            46.667030334472656,
+            18.03813934326172,
+            58.004859924316406
+          ],
+          "category": "jbgbxt897u",
+          "confidence": 0.8209,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 9,
+          "bbox": [
+            39.34751510620117,
+            162.2529754638672,
+            20.87847137451172,
+            30.452713012695312
+          ],
+          "category": "h0gzv3styy",
+          "confidence": 0.7745,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          6,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          0,
+          6
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          8,
+          3
+        ],
+        [
+          3,
+          9
+        ],
+        [
+          4,
+          7
+        ]
+      ],
+      "chains": [
+        [
+          8,
+          3,
+          9,
+          5,
+          4,
+          7,
+          0,
+          6,
+          2,
+          1
+        ]
+      ]
+    },
+    "10.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            77.83078002929688,
+            94.70342254638672,
+            33.10334014892578,
+            31.619544982910156
+          ],
+          "category": "ihsuhqgmdc",
+          "confidence": 0.9273,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            114.67048645019531,
+            95.8021469116211,
+            26.059921264648438,
+            40.541481018066406
+          ],
+          "category": "jjm889wxay",
+          "confidence": 0.8656,
+          "chain_id": 0,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            86.59732627868652,
+            10.516228675842285,
+            25.260229110717773,
+            72.47437953948975
+          ],
+          "category": "h8exoqnpru",
+          "confidence": 0.3237,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 3,
+          "bbox": [
+            109.95699691772461,
+            17.320459365844727,
+            25.28268814086914,
+            43.205556869506836
+          ],
+          "category": "m2w1k92a5a",
+          "confidence": 0.1456,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 4,
+          "bbox": [
+            145.31604766845703,
+            89.27400970458984,
+            45.457061767578125,
+            69.97554779052734
+          ],
+          "category": "v2nizai7hr",
+          "confidence": 0.1256,
+          "chain_id": 0,
+          "order_in_chain": 4,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          3,
+          1
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "chains": [
+        [
+          2,
+          0,
+          3,
+          1,
+          4
+        ]
+      ]
+    },
+    "11.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            37.488468170166016,
+            146.75379943847656,
+            33.131534576416016,
+            82.45921325683594
+          ],
+          "category": "dgw10rc4gi",
+          "confidence": 0.9165,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            14.721898078918457,
+            146.1134796142578,
+            24.94697856903076,
+            37.98561096191406
+          ],
+          "category": "dhewuxyotl",
+          "confidence": 0.882,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 2,
+          "bbox": [
+            16.700525283813477,
+            193.42604064941406,
+            30.473669052124023,
+            56.09651184082031
+          ],
+          "category": "wfyy86f1n0",
+          "confidence": 0.2859,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 3,
+          "bbox": [
+            352.2753372192383,
+            149.82587242126465,
+            30.70429229736328,
+            75.43492317199707
+          ],
+          "category": "wfyy86f1n0",
+          "confidence": 0.4771,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 4,
+          "bbox": [
+            292.8755187988281,
+            142.0727996826172,
+            52.0166015625,
+            70.01640319824219
+          ],
+          "category": "bcsv0dsf6i",
+          "confidence": 0.2843,
+          "chain_id": 1,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 5,
+          "bbox": [
+            321.77128982543945,
+            213.89393615722656,
+            24.422630310058594,
+            17.106063842773438
+          ],
+          "category": "dhewuxyotl",
+          "confidence": 0.2799,
+          "chain_id": 1,
+          "order_in_chain": 2,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          4,
+          5
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "chains": [
+        [
+          1,
+          2,
+          0
+        ],
+        [
+          3,
+          4,
+          5
+        ]
+      ]
+    },
+    "12.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            110.1423568725586,
+            73.3292007446289,
+            34.557228088378906,
+            26.87091064453125
+          ],
+          "category": "p8w7ujqanz",
+          "confidence": 0.9234,
+          "chain_id": 0,
+          "order_in_chain": 4,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            86.6521224975586,
+            11.559444427490234,
+            23.272239685058594,
+            54.30483627319336
+          ],
+          "category": "h2mhpxskhk",
+          "confidence": 0.9076,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            58.43003463745117,
+            61.24099349975586,
+            13.830066680908203,
+            52.41667556762695
+          ],
+          "category": "jbgbxt897u",
+          "confidence": 0.8222,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 3,
+          "bbox": [
+            51.44939041137695,
+            24.48904800415039,
+            18.961734771728516,
+            33.39115524291992
+          ],
+          "category": "hlxb5g91kc",
+          "confidence": 0.6587,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 4,
+          "bbox": [
+            117.826904296875,
+            10.421445846557617,
+            23.760589599609375,
+            50.00813102722168
+          ],
+          "category": "6ewkk2w7r1",
+          "confidence": 0.5089,
+          "chain_id": 0,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 5,
+          "bbox": [
+            86.67530822753906,
+            181.24383544921875,
+            33.27275848388672,
+            62.13935852050781
+          ],
+          "category": "m6szz2tcxv",
+          "confidence": 0.9219,
+          "chain_id": 1,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 6,
+          "bbox": [
+            53.26338195800781,
+            181.9119415283203,
+            23.51361083984375,
+            54.25807189941406
+          ],
+          "category": "7grlc2aopw",
+          "confidence": 0.9101,
+          "chain_id": 1,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 7,
+          "bbox": [
+            93.35496520996094,
+            125.0057144165039,
+            36.88493347167969,
+            54.11730194091797
+          ],
+          "category": "hftl4m18q0",
+          "confidence": 0.8882,
+          "chain_id": 1,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 8,
+          "bbox": [
+            53.10144805908203,
+            126.34745788574219,
+            30.99317169189453,
+            46.70123291015625
+          ],
+          "category": "dhewuxyotl",
+          "confidence": 0.8857,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 9,
+          "bbox": [
+            20.618635177612305,
+            217.2948455810547,
+            22.450632095336914,
+            13.038436889648438
+          ],
+          "category": "jrzjjh3g1r",
+          "confidence": 0.5928,
+          "chain_id": 2,
+          "order_in_chain": 0,
+          "is_head": true
+        }
+      ],
+      "edges": [
+        [
+          4,
+          0
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          7,
+          5
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          8,
+          6
+        ],
+        [
+          3,
+          2
+        ]
+      ],
+      "chains": [
+        [
+          3,
+          2,
+          1,
+          4,
+          0
+        ],
+        [
+          8,
+          6,
+          7,
+          5
+        ],
+        [
+          9
+        ]
+      ]
+    },
+    "13.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            66.56188201904297,
+            154.0750732421875,
+            29.20343780517578,
+            28.580810546875
+          ],
+          "category": "mdwfmpr3c8",
+          "confidence": 0.8426,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            49.81112289428711,
+            100.9533920288086,
+            25.368534088134766,
+            36.95616912841797
+          ],
+          "category": "hftl4m18q0",
+          "confidence": 0.7605,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 2,
+          "bbox": [
+            78.92667388916016,
+            106.03311920166016,
+            24.073997497558594,
+            42.23828887939453
+          ],
+          "category": "m9q3n9zj10",
+          "confidence": 0.324,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "chains": [
+        [
+          1,
+          2,
+          0
+        ]
+      ]
+    },
+    "14.jpg": {
+      "pre_annotated": true,
+      "user_modified": true,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            203.9208526611328,
+            46.567832946777344,
+            16.899826049804688,
+            36.715576171875
+          ],
+          "category": "hlxb5g91kc",
+          "confidence": 0.8454,
+          "chain_id": 1,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            194.08019256591797,
+            123.7237319946289,
+            15.133865356445312,
+            25.708778381347656
+          ],
+          "category": "ay8mkydpb2",
+          "confidence": 0.8389,
+          "chain_id": 1,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            202.29337310791016,
+            89.0772705078125,
+            13.664443969726562,
+            28.58465576171875
+          ],
+          "category": "jbgbxt897u",
+          "confidence": 0.8123,
+          "chain_id": 1,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 3,
+          "bbox": [
+            167.74815368652344,
+            51.22015380859375,
+            15.512069702148438,
+            22.872909545898438
+          ],
+          "category": "jjm889wxay",
+          "confidence": 0.7953,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 4,
+          "bbox": [
+            161.0717430114746,
+            13.120132446289062,
+            29.125667572021484,
+            30.61902618408203
+          ],
+          "category": "hlxb5g91kc",
+          "confidence": 0.6137,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 5,
+          "bbox": [
+            228.0,
+            33.0,
+            19.0,
+            30.0
+          ],
+          "category": "41cgu5ewmd",
+          "confidence": 0.4854,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 6,
+          "bbox": [
+            158.44302368164062,
+            85.6436996459961,
+            26.991806030273438,
+            36.59387969970703
+          ],
+          "category": "htn7736sjm",
+          "confidence": 0.2545,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 7,
+          "bbox": [
+            23.0,
+            136.0,
+            24.0,
+            48.0
+          ],
+          "category": "41cgu5ewmd",
+          "confidence": 0.9419,
+          "chain_id": 3,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 8,
+          "bbox": [
+            45.833351135253906,
+            102.66825866699219,
+            16.78148651123047,
+            34.31147766113281
+          ],
+          "category": "q4rk3syf2x",
+          "confidence": 0.9225,
+          "chain_id": 2,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 9,
+          "bbox": [
+            38.84928894042969,
+            22.590843200683594,
+            18.295188903808594,
+            27.350971221923828
+          ],
+          "category": "dhewuxyotl",
+          "confidence": 0.8998,
+          "chain_id": 2,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 10,
+          "bbox": [
+            43.3363037109375,
+            53.227333068847656,
+            17.090877532958984,
+            23.754989624023438
+          ],
+          "category": "ihsuhqgmdc",
+          "confidence": 0.8913,
+          "chain_id": 2,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 11,
+          "bbox": [
+            19.449481964111328,
+            58.88397216796875,
+            14.354055404663086,
+            35.1414794921875
+          ],
+          "category": "rzfokwkc7a",
+          "confidence": 0.8897,
+          "chain_id": 3,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 12,
+          "bbox": [
+            51.68252182006836,
+            143.09298706054688,
+            16.072650909423828,
+            23.78857421875
+          ],
+          "category": "jjm889wxay",
+          "confidence": 0.8374,
+          "chain_id": 2,
+          "order_in_chain": 4,
+          "is_head": false
+        },
+        {
+          "id": 13,
+          "bbox": [
+            42.66531753540039,
+            84.65599060058594,
+            20.485214233398438,
+            17.665176391601562
+          ],
+          "category": "p8w7ujqanz",
+          "confidence": 0.8343,
+          "chain_id": 2,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 14,
+          "bbox": [
+            17.27853298187256,
+            24.947375297546387,
+            14.68688678741455,
+            23.338021278381348
+          ],
+          "category": "a1lmo1xxj5",
+          "confidence": 0.7943,
+          "chain_id": 3,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 15,
+          "bbox": [
+            72.39712524414062,
+            37.49995040893555,
+            17.098289489746094,
+            29.669963836669922
+          ],
+          "category": "q71z8tnnc6",
+          "confidence": 0.7711,
+          "chain_id": 4,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 16,
+          "bbox": [
+            21.0,
+            98.0,
+            18.0,
+            28.0
+          ],
+          "category": "h0gzv3styy",
+          "confidence": 0.7707,
+          "chain_id": 3,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 17,
+          "bbox": [
+            69.55052185058594,
+            21.458616256713867,
+            14.8697509765625,
+            11.954750061035156
+          ],
+          "category": "l7cyvm7kbt",
+          "confidence": 0.6826,
+          "chain_id": 4,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 18,
+          "bbox": [
+            99.64649200439453,
+            143.4241180419922,
+            10.420730590820312,
+            30.828369140625
+          ],
+          "category": "5ntior2ch1",
+          "confidence": 0.5325,
+          "chain_id": 4,
+          "order_in_chain": 4,
+          "is_head": false
+        },
+        {
+          "id": 19,
+          "bbox": [
+            72.85948944091797,
+            97.724853515625,
+            20.759719848632812,
+            30.421592712402344
+          ],
+          "category": "0wfbo7ml5k",
+          "confidence": 0.4673,
+          "chain_id": 4,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 20,
+          "bbox": [
+            50.0,
+            170.0,
+            26.13770294189453,
+            16.786788940429688
+          ],
+          "category": "8gxzzbv7w8",
+          "confidence": 0.4167,
+          "chain_id": 2,
+          "order_in_chain": 5,
+          "is_head": false
+        },
+        {
+          "id": 21,
+          "bbox": [
+            77.02979278564453,
+            147.33802795410156,
+            19.989639282226562,
+            39.91419982910156
+          ],
+          "category": "q71z8tnnc6",
+          "confidence": 0.3778,
+          "chain_id": 4,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 22,
+          "bbox": [
+            108.0,
+            147.0,
+            27.564895629882812,
+            26.700424194335938
+          ],
+          "category": "l2i17obgyi",
+          "confidence": 0.9844,
+          "chain_id": 6,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 23,
+          "bbox": [
+            148.50259399414062,
+            152.5960693359375,
+            21.022491455078125,
+            45.26570129394531
+          ],
+          "category": "446qjw4xgi",
+          "confidence": 0.9655,
+          "chain_id": 0,
+          "order_in_chain": 4,
+          "is_head": false
+        },
+        {
+          "id": 24,
+          "bbox": [
+            93.99535369873047,
+            18.562946319580078,
+            19.4783935546875,
+            33.35589599609375
+          ],
+          "category": "ftj0qy2f7b",
+          "confidence": 0.8683,
+          "chain_id": 5,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 25,
+          "bbox": [
+            151.93731689453125,
+            126.1426773071289,
+            17.030487060546875,
+            25.701438903808594
+          ],
+          "category": "55qv0winah",
+          "confidence": 0.8602,
+          "chain_id": 0,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 26,
+          "bbox": [
+            144.7218017578125,
+            59.39482116699219,
+            17.282669067382812,
+            22.016677856445312
+          ],
+          "category": "0wfbo7ml5k",
+          "confidence": 0.8469,
+          "chain_id": 6,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 27,
+          "bbox": [
+            146.0,
+            37.0,
+            20.213134765625,
+            19.386016845703125
+          ],
+          "category": "tx3m8otqgw",
+          "confidence": 0.8425,
+          "chain_id": 6,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 28,
+          "bbox": [
+            107.0,
+            100.0,
+            17.0,
+            29.0
+          ],
+          "category": "4n6v7cj6m9",
+          "confidence": 0.8246,
+          "chain_id": 6,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 29,
+          "bbox": [
+            118.27845764160156,
+            20.532710075378418,
+            20.930038452148438,
+            19.979844093322754
+          ],
+          "category": "jrzjjh3g1r",
+          "confidence": 0.4755,
+          "chain_id": 7,
+          "order_in_chain": 0,
+          "is_head": true
+        }
+      ],
+      "edges": [
+        [
+          25,
+          23
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          8,
+          12
+        ],
+        [
+          19,
+          21
+        ],
+        [
+          13,
+          8
+        ],
+        [
+          16,
+          7
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          21,
+          18
+        ],
+        [
+          3,
+          6
+        ],
+        [
+          9,
+          10
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          11,
+          16
+        ],
+        [
+          15,
+          19
+        ],
+        [
+          26,
+          28
+        ],
+        [
+          6,
+          25
+        ],
+        [
+          14,
+          11
+        ],
+        [
+          12,
+          20
+        ],
+        [
+          10,
+          13
+        ],
+        [
+          28,
+          22
+        ],
+        [
+          27,
+          26
+        ]
+      ],
+      "chains": [
+        [
+          4,
+          3,
+          6,
+          25,
+          23
+        ],
+        [
+          5,
+          0,
+          2,
+          1
+        ],
+        [
+          9,
+          10,
+          13,
+          8,
+          12,
+          20
+        ],
+        [
+          14,
+          11,
+          16,
+          7
+        ],
+        [
+          17,
+          15,
+          19,
+          21,
+          18
+        ],
+        [
+          24
+        ],
+        [
+          27,
+          26,
+          28,
+          22
+        ],
+        [
+          29
+        ]
+      ]
+    },
+    "15.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            93.62703704833984,
+            244.25828552246094,
+            19.021324157714844,
+            48.84645080566406
+          ],
+          "category": "rc6s5fhd2k",
+          "confidence": 0.9507,
+          "chain_id": 0,
+          "order_in_chain": 4,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            100.39568328857422,
+            302.2226257324219,
+            23.4688720703125,
+            44.441864013671875
+          ],
+          "category": "pmwfonj2ag",
+          "confidence": 0.9069,
+          "chain_id": 0,
+          "order_in_chain": 5,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            65.5985336303711,
+            241.3140106201172,
+            26.685890197753906,
+            47.84620666503906
+          ],
+          "category": "h32m5ulkit",
+          "confidence": 0.8532,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 3,
+          "bbox": [
+            46.2573127746582,
+            246.7124786376953,
+            16.705684661865234,
+            31.361923217773438
+          ],
+          "category": "oesivb520y",
+          "confidence": 0.8428,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 4,
+          "bbox": [
+            69.70420455932617,
+            294.72762298583984,
+            26.55677032470703,
+            43.23418426513672
+          ],
+          "category": "pmwfonj2ag",
+          "confidence": 0.7894,
+          "chain_id": 0,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 5,
+          "bbox": [
+            49.6029052734375,
+            284.6157531738281,
+            17.648841857910156,
+            42.957000732421875
+          ],
+          "category": "7gvythc7mi",
+          "confidence": 0.5572,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 6,
+          "bbox": [
+            54.31728744506836,
+            134.9677276611328,
+            20.54568862915039,
+            57.638641357421875
+          ],
+          "category": "h2mhpxskhk",
+          "confidence": 0.8365,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 7,
+          "bbox": [
+            82.6307258605957,
+            142.02580642700195,
+            21.269145965576172,
+            44.49951934814453
+          ],
+          "category": "pmwfonj2ag",
+          "confidence": 0.576,
+          "chain_id": 1,
+          "order_in_chain": 1,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          6,
+          7
+        ],
+        [
+          3,
+          5
+        ],
+        [
+          5,
+          2
+        ]
+      ],
+      "chains": [
+        [
+          3,
+          5,
+          2,
+          4,
+          0,
+          1
+        ],
+        [
+          6,
+          7
+        ]
+      ]
+    },
+    "16.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            55.769309997558594,
+            36.84451675415039,
+            29.082305908203125,
+            51.114742279052734
+          ],
+          "category": "pa13rewdd9",
+          "confidence": 0.8761,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 1,
+          "bbox": [
+            27.826416015625,
+            47.95754051208496,
+            20.81654167175293,
+            30.775163650512695
+          ],
+          "category": "p8w7ujqanz",
+          "confidence": 0.2218,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 2,
+          "bbox": [
+            45.22324752807617,
+            89.37747192382812,
+            30.006847381591797,
+            57.94590759277344
+          ],
+          "category": "1s5t2e9cdw",
+          "confidence": 0.9176,
+          "chain_id": 1,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 3,
+          "bbox": [
+            81.0722885131836,
+            88.947998046875,
+            26.347190856933594,
+            34.32792663574219
+          ],
+          "category": "4eiujvozyl",
+          "confidence": 0.8987,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 4,
+          "bbox": [
+            95.71526336669922,
+            111.49060821533203,
+            19.54601287841797,
+            33.51219940185547
+          ],
+          "category": "no4gdlajf6",
+          "confidence": 0.0593,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          1,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          3,
+          4
+        ]
+      ],
+      "chains": [
+        [
+          0,
+          3,
+          4
+        ],
+        [
+          1,
+          2
+        ]
+      ]
+    },
+    "17.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            79.26696014404297,
+            262.3437805175781,
+            32.80072021484375,
+            52.607696533203125
+          ],
+          "category": "rlx0knkq0v",
+          "confidence": 0.9351,
+          "chain_id": 0,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            84.1003646850586,
+            216.4686737060547,
+            31.495895385742188,
+            34.90380859375
+          ],
+          "category": "mdwfmpr3c8",
+          "confidence": 0.9138,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            47.45103073120117,
+            209.9474334716797,
+            30.199848175048828,
+            46.01222229003906
+          ],
+          "category": "dhewuxyotl",
+          "confidence": 0.8938,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 3,
+          "bbox": [
+            46.745513916015625,
+            260.24029541015625,
+            27.35009765625,
+            60.65618896484375
+          ],
+          "category": "sdos1cdyy4",
+          "confidence": 0.8514,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 4,
+          "bbox": [
+            65.64971923828125,
+            329.0569152832031,
+            19.73328399658203,
+            16.953399658203125
+          ],
+          "category": "dhewuxyotl",
+          "confidence": 0.5217,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 5,
+          "bbox": [
+            43.21361541748047,
+            88.38520812988281,
+            27.6373291015625,
+            43.42779541015625
+          ],
+          "category": "dhewuxyotl",
+          "confidence": 0.9342,
+          "chain_id": 2,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 6,
+          "bbox": [
+            75.72217559814453,
+            86.41838836669922,
+            40.994972229003906,
+            39.58964538574219
+          ],
+          "category": "qmvfvw99v9",
+          "confidence": 0.9231,
+          "chain_id": 2,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 7,
+          "bbox": [
+            40.619117736816406,
+            135.7565155029297,
+            22.385623931884766,
+            50.21333312988281
+          ],
+          "category": "h2mhpxskhk",
+          "confidence": 0.9014,
+          "chain_id": 2,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 8,
+          "bbox": [
+            74.23670196533203,
+            134.7738037109375,
+            36.657623291015625,
+            51.3236083984375
+          ],
+          "category": "rlx0knkq0v",
+          "confidence": 0.8666,
+          "chain_id": 2,
+          "order_in_chain": 3,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          3,
+          1
+        ],
+        [
+          6,
+          8
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          7,
+          6
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "chains": [
+        [
+          2,
+          3,
+          1,
+          0
+        ],
+        [
+          4
+        ],
+        [
+          5,
+          7,
+          6,
+          8
+        ]
+      ]
+    },
+    "18.jpg": {
+      "pre_annotated": true,
+      "user_modified": true,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            137.78561401367188,
+            188.6595458984375,
+            36.10124206542969,
+            49.29510498046875
+          ],
+          "category": "d5n724qriv",
+          "confidence": 0.9462,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            103.88358306884766,
+            189.74176502227783,
+            26.188247680664062,
+            47.44352626800537
+          ],
+          "category": "aoaipuy20h",
+          "confidence": 0.9354,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 2,
+          "bbox": [
+            66.0,
+            300.0,
+            26.43531036376953,
+            54.808624267578125
+          ],
+          "category": "f0j9ho8ua2",
+          "confidence": 0.9318,
+          "chain_id": 1,
+          "order_in_chain": 6,
+          "is_head": false
+        },
+        {
+          "id": 3,
+          "bbox": [
+            69.0,
+            255.0,
+            32.130821228027344,
+            30.213821411132812
+          ],
+          "category": "qmvfvw99v9",
+          "confidence": 0.9277,
+          "chain_id": 1,
+          "order_in_chain": 5,
+          "is_head": false
+        },
+        {
+          "id": 4,
+          "bbox": [
+            43.08640670776367,
+            249.6373291015625,
+            18.56631088256836,
+            41.055755615234375
+          ],
+          "category": "q71z8tnnc6",
+          "confidence": 0.8961,
+          "chain_id": 1,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 5,
+          "bbox": [
+            66.70050811767578,
+            191.4921112060547,
+            22.064796447753906,
+            35.70127868652344
+          ],
+          "category": "dhewuxyotl",
+          "confidence": 0.8939,
+          "chain_id": 1,
+          "order_in_chain": 4,
+          "is_head": false
+        },
+        {
+          "id": 6,
+          "bbox": [
+            43.0836181640625,
+            197.5836181640625,
+            19.530689239501953,
+            38.68505859375
+          ],
+          "category": "m2w1k92a5a",
+          "confidence": 0.8844,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 7,
+          "bbox": [
+            104.3584213256836,
+            251.48516845703125,
+            25.049720764160156,
+            40.57025146484375
+          ],
+          "category": "jjm889wxay",
+          "confidence": 0.875,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 8,
+          "bbox": [
+            46.0,
+            301.0,
+            18.504867553710938,
+            31.67840576171875
+          ],
+          "category": "h0gzv3styy",
+          "confidence": 0.8463,
+          "chain_id": 1,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 9,
+          "bbox": [
+            37.77526092529297,
+            332.8516845703125,
+            23.80154800415039,
+            37.614959716796875
+          ],
+          "category": "41cgu5ewmd",
+          "confidence": 0.7906,
+          "chain_id": 1,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 11,
+          "bbox": [
+            74.73387908935547,
+            72.65864562988281,
+            33.655555725097656,
+            44.7550048828125
+          ],
+          "category": "ghln7uplih",
+          "confidence": 0.891,
+          "chain_id": 2,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 12,
+          "bbox": [
+            73.04861450195312,
+            133.96473693847656,
+            32.935333251953125,
+            26.3572998046875
+          ],
+          "category": "qmvfvw99v9",
+          "confidence": 0.8617,
+          "chain_id": 2,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 13,
+          "bbox": [
+            78.17378234863281,
+            23.060264587402344,
+            19.094497680664062,
+            32.096107482910156
+          ],
+          "category": "dhewuxyotl",
+          "confidence": 0.854,
+          "chain_id": 2,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 14,
+          "bbox": [
+            122.19741821289062,
+            107.58984375,
+            22.115982055664062,
+            32.175445556640625
+          ],
+          "category": "4n6v7cj6m9",
+          "confidence": 0.851,
+          "chain_id": 2,
+          "order_in_chain": 4,
+          "is_head": false
+        },
+        {
+          "id": 15,
+          "bbox": [
+            44.630027770996094,
+            145.10369873046875,
+            23.360000610351562,
+            43.49821472167969
+          ],
+          "category": "41cgu5ewmd",
+          "confidence": 0.8142,
+          "chain_id": 3,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 16,
+          "bbox": [
+            46.626644134521484,
+            103.5231704711914,
+            14.421825408935547,
+            26.42656707763672
+          ],
+          "category": "h0gzv3styy",
+          "confidence": 0.7707,
+          "chain_id": 3,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 17,
+          "bbox": [
+            114.19808197021484,
+            145.9115447998047,
+            19.341041564941406,
+            26.288986206054688
+          ],
+          "category": "0wfbo7ml5k",
+          "confidence": 0.6449,
+          "chain_id": 2,
+          "order_in_chain": 5,
+          "is_head": false
+        },
+        {
+          "id": 18,
+          "bbox": [
+            112.18126678466797,
+            21.83796977996826,
+            35.057952880859375,
+            57.57877826690674
+          ],
+          "category": "075wnah299",
+          "confidence": 0.5291,
+          "chain_id": 2,
+          "order_in_chain": 3,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          14,
+          17
+        ],
+        [
+          7,
+          0
+        ],
+        [
+          6,
+          4
+        ],
+        [
+          11,
+          12
+        ],
+        [
+          9,
+          5
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          16,
+          15
+        ],
+        [
+          4,
+          8
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          12,
+          18
+        ],
+        [
+          13,
+          11
+        ],
+        [
+          18,
+          14
+        ],
+        [
+          15,
+          13
+        ]
+      ],
+      "chains": [
+        [
+          1,
+          7,
+          0
+        ],
+        [
+          6,
+          4,
+          8,
+          9,
+          5,
+          3,
+          2
+        ],
+        [
+          13,
+          11,
+          12,
+          18,
+          14,
+          17
+        ],
+        [
+          16,
+          15
+        ]
+      ]
+    },
+    "19.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            61.65976333618164,
+            93.89471435546875,
+            20.79526138305664,
+            49.86128234863281
+          ],
+          "category": "bh3e3oql61",
+          "confidence": 0.9528,
+          "chain_id": 0,
+          "order_in_chain": 4,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            63.1385612487793,
+            59.009220123291016,
+            23.252796173095703,
+            31.11081314086914
+          ],
+          "category": "0uhj5zj3ce",
+          "confidence": 0.9262,
+          "chain_id": 0,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            88.5839614868164,
+            32.99338912963867,
+            27.610610961914062,
+            44.72506332397461
+          ],
+          "category": "u7v6rlhp81",
+          "confidence": 0.9221,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 3,
+          "bbox": [
+            41.78303527832031,
+            27.28318977355957,
+            26.077194213867188,
+            48.45456504821777
+          ],
+          "category": "u7v6rlhp81",
+          "confidence": 0.9162,
+          "chain_id": 0,
+          "order_in_chain": 5,
+          "is_head": false
+        },
+        {
+          "id": 4,
+          "bbox": [
+            87.98146057128906,
+            86.65553283691406,
+            20.629440307617188,
+            46.040191650390625
+          ],
+          "category": "u3lh7tekno",
+          "confidence": 0.9067,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 5,
+          "bbox": [
+            66.39696502685547,
+            27.637065887451172,
+            17.058372497558594,
+            22.8736572265625
+          ],
+          "category": "h0gzv3styy",
+          "confidence": 0.8345,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          2,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          5,
+          1
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          1,
+          0
+        ]
+      ],
+      "chains": [
+        [
+          2,
+          4,
+          5,
+          1,
+          0,
+          3
+        ]
+      ]
+    },
+    "20.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [],
+      "edges": [],
+      "chains": []
+    },
+    "21.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            74.3459701538086,
+            120.18382263183594,
+            33.071617126464844,
+            60.4119873046875
+          ],
+          "category": "cb9eugktzu",
+          "confidence": 0.998,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            76.17361450195312,
+            319.74945068359375,
+            30.864089965820312,
+            39.597259521484375
+          ],
+          "category": "057g0jgjld",
+          "confidence": 0.9949,
+          "chain_id": 0,
+          "order_in_chain": 7,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            77.45446395874023,
+            255.35252380371094,
+            25.754467010498047,
+            45.80940246582031
+          ],
+          "category": "viv127p4q5",
+          "confidence": 0.9916,
+          "chain_id": 0,
+          "order_in_chain": 5,
+          "is_head": false
+        },
+        {
+          "id": 3,
+          "bbox": [
+            54.703914642333984,
+            53.064571380615234,
+            49.204708099365234,
+            62.33131790161133
+          ],
+          "category": "fkhhsjy5jk",
+          "confidence": 0.9894,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 4,
+          "bbox": [
+            75.88459014892578,
+            183.61647033691406,
+            24.802513122558594,
+            45.76756286621094
+          ],
+          "category": "l4lq5esn5g",
+          "confidence": 0.987,
+          "chain_id": 0,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 5,
+          "bbox": [
+            70.44452667236328,
+            18.899375915527344,
+            25.4381103515625,
+            31.751277923583984
+          ],
+          "category": "qmvfvw99v9",
+          "confidence": 0.8681,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 6,
+          "bbox": [
+            76.51304626464844,
+            233.5584716796875,
+            23.019027709960938,
+            17.076004028320312
+          ],
+          "category": "8gxzzbv7w8",
+          "confidence": 0.8506,
+          "chain_id": 0,
+          "order_in_chain": 4,
+          "is_head": false
+        },
+        {
+          "id": 7,
+          "bbox": [
+            87.48076629638672,
+            359.5045471191406,
+            24.843032836914062,
+            35.6668701171875
+          ],
+          "category": "hftl4m18q0",
+          "confidence": 0.835,
+          "chain_id": 0,
+          "order_in_chain": 8,
+          "is_head": false
+        },
+        {
+          "id": 8,
+          "bbox": [
+            79.43397521972656,
+            304.06170654296875,
+            28.19042205810547,
+            12.250244140625
+          ],
+          "category": "jrzjjh3g1r",
+          "confidence": 0.6935,
+          "chain_id": 0,
+          "order_in_chain": 6,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          6,
+          2
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          8,
+          1
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          1,
+          7
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          2,
+          8
+        ]
+      ],
+      "chains": [
+        [
+          5,
+          3,
+          0,
+          4,
+          6,
+          2,
+          8,
+          1,
+          7
+        ]
+      ]
+    },
+    "22.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            76.28990173339844,
+            69.02079772949219,
+            25.96735382080078,
+            40.97606658935547
+          ],
+          "category": "1wismy95hz",
+          "confidence": 0.9651,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            49.80046081542969,
+            13.57172966003418,
+            22.389816284179688,
+            27.383302688598633
+          ],
+          "category": "dhewuxyotl",
+          "confidence": 0.849,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 2,
+          "bbox": [
+            109.95136260986328,
+            88.00787353515625,
+            15.231109619140625,
+            22.610572814941406
+          ],
+          "category": "h0gzv3styy",
+          "confidence": 0.6026,
+          "chain_id": 1,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 3,
+          "bbox": [
+            78.22681045532227,
+            28.139232635498047,
+            25.48525619506836,
+            37.56084060668945
+          ],
+          "category": "32g5flgua0",
+          "confidence": 0.5326,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 4,
+          "bbox": [
+            104.6377182006836,
+            64.12701416015625,
+            21.07933807373047,
+            21.860244750976562
+          ],
+          "category": "4r0g6bx5rc",
+          "confidence": 0.4312,
+          "chain_id": 1,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 5,
+          "bbox": [
+            127.12321472167969,
+            34.341590881347656,
+            22.2220458984375,
+            30.65258026123047
+          ],
+          "category": "pzvzykmf5e",
+          "confidence": 0.2332,
+          "chain_id": 1,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 6,
+          "bbox": [
+            103.16011810302734,
+            33.16460990905762,
+            16.605201721191406,
+            28.1431941986084
+          ],
+          "category": "h32m5ulkit",
+          "confidence": 0.0679,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        }
+      ],
+      "edges": [
+        [
+          6,
+          4
+        ],
+        [
+          4,
+          2
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          2,
+          5
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "chains": [
+        [
+          1,
+          3,
+          0
+        ],
+        [
+          6,
+          4,
+          2,
+          5
+        ]
+      ]
+    },
+    "23.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            66.57485961914062,
+            64.60125732421875,
+            14.9056396484375,
+            14.758148193359375
+          ],
+          "category": "qmvfvw99v9",
+          "confidence": 0.8471,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 1,
+          "bbox": [
+            27.77092170715332,
+            46.817874908447266,
+            14.289499282836914,
+            9.088356018066406
+          ],
+          "category": "8gxzzbv7w8",
+          "confidence": 0.6207,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        }
+      ],
+      "edges": [],
+      "chains": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    "24.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            290.6444091796875,
+            421.665283203125,
+            34.8973388671875,
+            47.700897216796875
+          ],
+          "category": "lxao6q3l56",
+          "confidence": 0.9927,
+          "chain_id": 1,
+          "order_in_chain": 4,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            276.0716247558594,
+            282.56982421875,
+            24.02667236328125,
+            42.978485107421875
+          ],
+          "category": "jjm889wxay",
+          "confidence": 0.8309,
+          "chain_id": 1,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            197.9307403564453,
+            274.6045227050781,
+            30.042648315429688,
+            50.5123291015625
+          ],
+          "category": "xlscyddubk",
+          "confidence": 0.7934,
+          "chain_id": 1,
+          "order_in_chain": 5,
+          "is_head": false
+        },
+        {
+          "id": 3,
+          "bbox": [
+            291.8089599609375,
+            398.6741943359375,
+            23.80853271484375,
+            18.03033447265625
+          ],
+          "category": "p8w7ujqanz",
+          "confidence": 0.7228,
+          "chain_id": 1,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 4,
+          "bbox": [
+            270.3609848022461,
+            329.6490783691406,
+            49.466453552246094,
+            71.2672119140625
+          ],
+          "category": "hlxb5g91kc",
+          "confidence": 0.5228,
+          "chain_id": 1,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 5,
+          "bbox": [
+            208.65666580200195,
+            324.7831802368164,
+            29.823062896728516,
+            14.383514404296875
+          ],
+          "category": "jrzjjh3g1r",
+          "confidence": 0.0543,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 6,
+          "bbox": [
+            270.3541259765625,
+            264.0440368205309,
+            30.7225341796875,
+            20.116237685084343
+          ],
+          "category": "0wfbo7ml5k",
+          "confidence": 0.0528,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 7,
+          "bbox": [
+            333.9566345214844,
+            637.9485473632812,
+            45.681121826171875,
+            63.59271240234375
+          ],
+          "category": "zyzqoa0xlj",
+          "confidence": 0.9926,
+          "chain_id": 2,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 8,
+          "bbox": [
+            294.6889343261719,
+            543.914306640625,
+            23.6119384765625,
+            23.6136474609375
+          ],
+          "category": "ihsuhqgmdc",
+          "confidence": 0.89,
+          "chain_id": 2,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 9,
+          "bbox": [
+            302.0894775390625,
+            569.3392944335938,
+            18.323272705078125,
+            40.278076171875
+          ],
+          "category": "0wfbo7ml5k",
+          "confidence": 0.8777,
+          "chain_id": 2,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 10,
+          "bbox": [
+            285.40106201171875,
+            485.2466125488281,
+            24.679931640625,
+            58.990997314453125
+          ],
+          "category": "7grlc2aopw",
+          "confidence": 0.8111,
+          "chain_id": 2,
+          "order_in_chain": 0,
+          "is_head": true
+        }
+      ],
+      "edges": [
+        [
+          10,
+          8
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          1,
+          4
+        ],
+        [
+          3,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          8,
+          9
+        ],
+        [
+          9,
+          7
+        ]
+      ],
+      "chains": [
+        [
+          5
+        ],
+        [
+          6,
+          1,
+          4,
+          3,
+          0,
+          2
+        ],
+        [
+          10,
+          8,
+          9,
+          7
+        ]
+      ]
+    },
+    "25.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            67.24429321289062,
+            22.107769012451172,
+            24.325035095214844,
+            45.335750579833984
+          ],
+          "category": "m6szz2tcxv",
+          "confidence": 0.8405,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            97.04816436767578,
+            34.448225021362305,
+            27.960975646972656,
+            34.58344841003418
+          ],
+          "category": "dhewuxyotl",
+          "confidence": 0.7967,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 2,
+          "bbox": [
+            42.238792419433594,
+            19.280445098876953,
+            26.761756896972656,
+            39.89745330810547
+          ],
+          "category": "86d04i30jc",
+          "confidence": 0.6819,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "chains": [
+        [
+          1,
+          0,
+          2
+        ]
+      ]
+    },
+    "26.jpg": {
+      "pre_annotated": true,
+      "user_modified": true,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            105.15591430664062,
+            304.6195983886719,
+            28.233856201171875,
+            53.93182373046875
+          ],
+          "category": "dhewuxyotl",
+          "confidence": 0.9173,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            136.0,
+            314.0,
+            26.0,
+            41.0
+          ],
+          "category": "h32m5ulkit",
+          "confidence": 0.9119,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 2,
+          "bbox": [
+            131.0,
+            365.0,
+            23.0,
+            47.0
+          ],
+          "category": "pa13rewdd9",
+          "confidence": 0.9073,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 3,
+          "bbox": [
+            100.55784606933594,
+            365.08184814453125,
+            23.578018188476562,
+            41.424652099609375
+          ],
+          "category": "nak4ioxpg1",
+          "confidence": 0.8756,
+          "chain_id": 0,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 4,
+          "bbox": [
+            74.06999969482422,
+            306.902099609375,
+            24.94866943359375,
+            51.48431396484375
+          ],
+          "category": "55qv0winah",
+          "confidence": 0.8546,
+          "chain_id": 0,
+          "order_in_chain": 4,
+          "is_head": false
+        },
+        {
+          "id": 5,
+          "bbox": [
+            71.50189208984375,
+            367.06671142578125,
+            22.875450134277344,
+            47.418121337890625
+          ],
+          "category": "tp5ykv5jzh",
+          "confidence": 0.8001,
+          "chain_id": 0,
+          "order_in_chain": 5,
+          "is_head": false
+        },
+        {
+          "id": 6,
+          "bbox": [
+            185.0,
+            306.0,
+            22.0,
+            23.0
+          ],
+          "category": "p77d58vew4",
+          "confidence": 0.7408,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 7,
+          "bbox": [
+            109.28970336914062,
+            165.71267700195312,
+            27.683151245117188,
+            57.034759521484375
+          ],
+          "category": "dhewuxyotl",
+          "confidence": 0.9225,
+          "chain_id": 2,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 8,
+          "bbox": [
+            136.6896209716797,
+            173.40982055664062,
+            26.646865844726562,
+            45.409698486328125
+          ],
+          "category": "h32m5ulkit",
+          "confidence": 0.9074,
+          "chain_id": 2,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 9,
+          "bbox": [
+            111.26923370361328,
+            225.4163360595703,
+            23.13941192626953,
+            49.53196716308594
+          ],
+          "category": "nak4ioxpg1",
+          "confidence": 0.9065,
+          "chain_id": 2,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 10,
+          "bbox": [
+            169.0,
+            174.0,
+            28.0,
+            21.0
+          ],
+          "category": "p77d58vew4",
+          "confidence": 0.8627,
+          "chain_id": 3,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 11,
+          "bbox": [
+            139.0,
+            224.0,
+            21.0,
+            53.0
+          ],
+          "category": "d7mczw6osp",
+          "confidence": 0.8456,
+          "chain_id": 2,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 12,
+          "bbox": [
+            87.89352416992188,
+            169.89048767089844,
+            19.745140075683594,
+            42.90245056152344
+          ],
+          "category": "55qv0winah",
+          "confidence": 0.8309,
+          "chain_id": 2,
+          "order_in_chain": 4,
+          "is_head": false
+        },
+        {
+          "id": 13,
+          "bbox": [
+            80.43016052246094,
+            220.2688751220703,
+            29.99462127685547,
+            54.68232727050781
+          ],
+          "category": "79c9fojxw0",
+          "confidence": 0.7209,
+          "chain_id": 2,
+          "order_in_chain": 5,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          11,
+          7
+        ],
+        [
+          1,
+          2
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          9,
+          12
+        ],
+        [
+          12,
+          13
+        ],
+        [
+          7,
+          9
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          8,
+          11
+        ],
+        [
+          10,
+          8
+        ]
+      ],
+      "chains": [
+        [
+          1,
+          2,
+          0,
+          3,
+          4,
+          5
+        ],
+        [
+          6
+        ],
+        [
+          8,
+          11,
+          7,
+          9,
+          12,
+          13
+        ],
+        [
+          10
+        ]
+      ]
+    },
+    "27.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            34.831600189208984,
+            36.18809509277344,
+            19.367664337158203,
+            27.016155242919922
+          ],
+          "category": "ghln7uplih",
+          "confidence": 0.8815,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            53.110111236572266,
+            30.540128707885742,
+            15.950618743896484,
+            21.74729347229004
+          ],
+          "category": "dhewuxyotl",
+          "confidence": 0.8748,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 2,
+          "bbox": [
+            34.267486572265625,
+            66.87906646728516,
+            18.948238372802734,
+            19.520416259765625
+          ],
+          "category": "qmvfvw99v9",
+          "confidence": 0.8678,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 3,
+          "bbox": [
+            45.77024459838867,
+            97.10086059570312,
+            20.413448333740234,
+            29.51990509033203
+          ],
+          "category": "dhewuxyotl",
+          "confidence": 0.7571,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 4,
+          "bbox": [
+            24.0,
+            20.032511472702026,
+            15.322650909423828,
+            20.26404881477356
+          ],
+          "category": "wq47pyztal",
+          "confidence": 0.1011,
+          "chain_id": 2,
+          "order_in_chain": 0,
+          "is_head": true
+        }
+      ],
+      "edges": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ]
+      ],
+      "chains": [
+        [
+          1,
+          0,
+          2
+        ],
+        [
+          3
+        ],
+        [
+          4
+        ]
+      ]
+    },
+    "28.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            117.75068664550781,
+            35.67258644104004,
+            28.143470764160156,
+            69.20400810241699
+          ],
+          "category": "6dnfyfs9ol",
+          "confidence": 0.912,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            88.53689575195312,
+            42.51837921142578,
+            28.0982666015625,
+            48.02561950683594
+          ],
+          "category": "hftl4m18q0",
+          "confidence": 0.8911,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            52.61177062988281,
+            44.0232048034668,
+            33.464805603027344,
+            58.71083450317383
+          ],
+          "category": "7sys4laq6v",
+          "confidence": 0.8663,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 3,
+          "bbox": [
+            111.3229751586914,
+            111.84223937988281,
+            38.38916778564453,
+            10.157760620117188
+          ],
+          "category": "7gvythc7mi",
+          "confidence": 0.0703,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        }
+      ],
+      "edges": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "chains": [
+        [
+          2,
+          1,
+          0
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    "29.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            77.82975006103516,
+            88.66055297851562,
+            28.11052703857422,
+            54.127349853515625
+          ],
+          "category": "h2mhpxskhk",
+          "confidence": 0.8559,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            44.02177429199219,
+            85.23834991455078,
+            30.85417938232422,
+            53.78044891357422
+          ],
+          "category": "akwyl4gzy2",
+          "confidence": 0.7388,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            123.29379272460938,
+            83.10832214355469,
+            20.255813598632812,
+            49.21258544921875
+          ],
+          "category": "qe26dg343r",
+          "confidence": 0.3367,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "chains": [
+        [
+          2,
+          0,
+          1
+        ]
+      ]
+    },
+    "30.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            33.76665115356445,
+            130.7962646484375,
+            26.292495727539062,
+            39.330474853515625
+          ],
+          "category": "a1lmo1xxj5",
+          "confidence": 0.879,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 1,
+          "bbox": [
+            63.725486755371094,
+            134.7871856689453,
+            27.132949829101562,
+            47.287994384765625
+          ],
+          "category": "hftl4m18q0",
+          "confidence": 0.8665,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            38.09180450439453,
+            190.76795959472656,
+            29.682106018066406,
+            47.66607666015625
+          ],
+          "category": "7gvythc7mi",
+          "confidence": 0.4671,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 3,
+          "bbox": [
+            40.46156692504883,
+            75.03565979003906,
+            22.149051666259766,
+            37.00840759277344
+          ],
+          "category": "h0gzv3styy",
+          "confidence": 0.8381,
+          "chain_id": 1,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 4,
+          "bbox": [
+            38.86006546020508,
+            43.57488250732422,
+            27.347606658935547,
+            26.534996032714844
+          ],
+          "category": "7gvythc7mi",
+          "confidence": 0.694,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        }
+      ],
+      "edges": [
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          4,
+          3
+        ]
+      ],
+      "chains": [
+        [
+          0,
+          2,
+          1
+        ],
+        [
+          4,
+          3
+        ]
+      ]
+    },
+    "31.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            86.69465637207031,
+            26.114164352416992,
+            12.390785217285156,
+            19.970598220825195
+          ],
+          "category": "55qv0winah",
+          "confidence": 0.8138,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            84.67557525634766,
+            49.8752326965332,
+            19.50658416748047,
+            26.901073455810547
+          ],
+          "category": "hhr47shesw",
+          "confidence": 0.7759,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            47.23567199707031,
+            16.75779151916504,
+            19.107460021972656,
+            37.11427116394043
+          ],
+          "category": "cixqnyxp9v",
+          "confidence": 0.7718,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "chains": [
+        [
+          2,
+          0,
+          1
+        ]
+      ]
+    },
+    "32.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            68.15829467773438,
+            71.0774154663086,
+            30.092758178710938,
+            37.359580993652344
+          ],
+          "category": "h32m5ulkit",
+          "confidence": 0.787,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        }
+      ],
+      "edges": [],
+      "chains": [
+        [
+          0
+        ]
+      ]
+    },
+    "33.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            44.76800537109375,
+            79.47769927978516,
+            22.002761840820312,
+            40.925514221191406
+          ],
+          "category": "h2mhpxskhk",
+          "confidence": 0.8855,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 1,
+          "bbox": [
+            67.31232452392578,
+            73.83023071289062,
+            19.33386993408203,
+            51.255226135253906
+          ],
+          "category": "crck62eltz",
+          "confidence": 0.6825,
+          "chain_id": 1,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            86.74591064453125,
+            70.70671272277832,
+            24.235244750976562,
+            54.09150505065918
+          ],
+          "category": "1ttzl6vlzs",
+          "confidence": 0.0759,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        }
+      ],
+      "edges": [
+        [
+          2,
+          1
+        ]
+      ],
+      "chains": [
+        [
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ]
+    },
+    "34.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            46.14502716064453,
+            88.81949615478516,
+            31.715972900390625,
+            41.101402282714844
+          ],
+          "category": "dhewuxyotl",
+          "confidence": 0.866,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 1,
+          "bbox": [
+            80.54498291015625,
+            98.57617950439453,
+            25.033706665039062,
+            41.95758819580078
+          ],
+          "category": "7sys4laq6v",
+          "confidence": 0.8624,
+          "chain_id": 0,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            42.69404602050781,
+            183.3131866455078,
+            22.184059143066406,
+            56.23335266113281
+          ],
+          "category": "m6szz2tcxv",
+          "confidence": 0.8253,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 3,
+          "bbox": [
+            42.97585487365723,
+            135.77013397216797,
+            31.65155601501465,
+            48.58423614501953
+          ],
+          "category": "y0f5gu3q0a",
+          "confidence": 0.1842,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          3,
+          2
+        ],
+        [
+          0,
+          3
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "chains": [
+        [
+          0,
+          3,
+          2,
+          1
+        ]
+      ]
+    },
+    "35.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            92.79830169677734,
+            29.857441902160645,
+            10.899980545043945,
+            31.266287803649902
+          ],
+          "category": "89m3dkhxyy",
+          "confidence": 0.6178,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 1,
+          "bbox": [
+            84.85311126708984,
+            64.73431396484375,
+            18.85828399658203,
+            37.049888610839844
+          ],
+          "category": "h9hoshfwwj",
+          "confidence": 0.4698,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            80.01510620117188,
+            121.15809631347656,
+            16.217735290527344,
+            28.506973266601562
+          ],
+          "category": "5n30uigzj6",
+          "confidence": 0.36,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 3,
+          "bbox": [
+            74.10495804995298,
+            19.001973944948986,
+            11.038448818027973,
+            10.940714043332264
+          ],
+          "category": "qmvfvw99v9",
+          "confidence": 0.0589,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          2
+        ]
+      ],
+      "chains": [
+        [
+          0,
+          1,
+          2
+        ],
+        [
+          3
+        ]
+      ]
+    },
+    "36.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [],
+      "edges": [],
+      "chains": []
+    },
+    "37.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            34.53842544555664,
+            315.19805908203125,
+            29.931087493896484,
+            53.857696533203125
+          ],
+          "category": "jupncpuwyt",
+          "confidence": 0.9766,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            95.28929901123047,
+            369.2071838378906,
+            32.499900817871094,
+            73.64166259765625
+          ],
+          "category": "52a130pcmy",
+          "confidence": 0.9355,
+          "chain_id": 0,
+          "order_in_chain": 6,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            32.407936096191406,
+            228.4272003173828,
+            28.877967834472656,
+            35.44111633300781
+          ],
+          "category": "qmvfvw99v9",
+          "confidence": 0.8917,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 3,
+          "bbox": [
+            90.00602722167969,
+            325.8643798828125,
+            28.075881958007812,
+            33.2637939453125
+          ],
+          "category": "hftl4m18q0",
+          "confidence": 0.8451,
+          "chain_id": 0,
+          "order_in_chain": 5,
+          "is_head": false
+        },
+        {
+          "id": 4,
+          "bbox": [
+            89.03211212158203,
+            274.2979202270508,
+            26.84661865234375,
+            49.27940368652344
+          ],
+          "category": "c40r3zyq5t",
+          "confidence": 0.3166,
+          "chain_id": 0,
+          "order_in_chain": 4,
+          "is_head": false
+        },
+        {
+          "id": 5,
+          "bbox": [
+            35.01493835449219,
+            273.0189208984375,
+            26.13675308227539,
+            35.19793701171875
+          ],
+          "category": "jjm889wxay",
+          "confidence": 0.3153,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 6,
+          "bbox": [
+            43.90096855163574,
+            66.62849807739258,
+            24.43367576599121,
+            59.89694595336914
+          ],
+          "category": "cv483h1fw2",
+          "confidence": 0.8881,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 7,
+          "bbox": [
+            29.270858764648438,
+            376.4434814453125,
+            23.35561752319336,
+            55.525177001953125
+          ],
+          "category": "cv483h1fw2",
+          "confidence": 0.8637,
+          "chain_id": 0,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 8,
+          "bbox": [
+            102.50089263916016,
+            444.96044921875,
+            18.7149658203125,
+            44.3321533203125
+          ],
+          "category": "c40r3zyq5t",
+          "confidence": 0.8404,
+          "chain_id": 0,
+          "order_in_chain": 7,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          0,
+          7
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          4,
+          3
+        ],
+        [
+          3,
+          1
+        ],
+        [
+          1,
+          8
+        ],
+        [
+          5,
+          0
+        ],
+        [
+          2,
+          5
+        ]
+      ],
+      "chains": [
+        [
+          2,
+          5,
+          0,
+          7,
+          4,
+          3,
+          1,
+          8
+        ],
+        [
+          6
+        ]
+      ]
+    },
+    "38.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            83.25602722167969,
+            105.45980072021484,
+            23.379165649414062,
+            38.211708068847656
+          ],
+          "category": "jjm889wxay",
+          "confidence": 0.8494,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            77.68805694580078,
+            69.1793041229248,
+            27.742919921875,
+            36.356950759887695
+          ],
+          "category": "0uhj5zj3ce",
+          "confidence": 0.8102,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 2,
+          "bbox": [
+            58.028316497802734,
+            63.65507125854492,
+            17.878093719482422,
+            42.22251510620117
+          ],
+          "category": "jbgbxt897u",
+          "confidence": 0.758,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 3,
+          "bbox": [
+            39.91168212890625,
+            109.47369384765625,
+            35.65009307861328,
+            47.54994201660156
+          ],
+          "category": "w4mg32kjp4",
+          "confidence": 0.6337,
+          "chain_id": 0,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 4,
+          "bbox": [
+            326.8379821777344,
+            57.28965377807617,
+            32.081024169921875,
+            66.25249862670898
+          ],
+          "category": "pa13rewdd9",
+          "confidence": 0.515,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 5,
+          "bbox": [
+            58.0689640045166,
+            54.0,
+            21.403825759887695,
+            10.035377502441406
+          ],
+          "category": "0uhj5zj3ce",
+          "confidence": 0.0852,
+          "chain_id": 2,
+          "order_in_chain": 0,
+          "is_head": true
+        }
+      ],
+      "edges": [
+        [
+          1,
+          0
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          2,
+          3
+        ]
+      ],
+      "chains": [
+        [
+          1,
+          0,
+          2,
+          3
+        ],
+        [
+          4
+        ],
+        [
+          5
+        ]
+      ]
+    },
+    "39.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            42.44416046142578,
+            253.34207153320312,
+            21.53319549560547,
+            35.049407958984375
+          ],
+          "category": "h44zkm9mt8",
+          "confidence": 0.9207,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            63.90669631958008,
+            217.21884155273438,
+            21.34305191040039,
+            29.886871337890625
+          ],
+          "category": "jjm889wxay",
+          "confidence": 0.8836,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            40.11135482788086,
+            216.92013549804688,
+            20.909744262695312,
+            35.249420166015625
+          ],
+          "category": "dhewuxyotl",
+          "confidence": 0.8394,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 3,
+          "bbox": [
+            64.46586608886719,
+            250.13388061523438,
+            20.40155792236328,
+            31.353363037109375
+          ],
+          "category": "pkibwuo4bv",
+          "confidence": 0.6062,
+          "chain_id": 0,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 4,
+          "bbox": [
+            61.75928497314453,
+            164.54119873046875,
+            31.038169860839844,
+            44.75146484375
+          ],
+          "category": "nscqmvthk1",
+          "confidence": 0.9894,
+          "chain_id": 1,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 5,
+          "bbox": [
+            41.6960334777832,
+            162.5255889892578,
+            23.464794158935547,
+            38.75157165527344
+          ],
+          "category": "hftl4m18q0",
+          "confidence": 0.9073,
+          "chain_id": 1,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 6,
+          "bbox": [
+            40.00917434692383,
+            123.8332290649414,
+            24.772090911865234,
+            39.867881774902344
+          ],
+          "category": "dhewuxyotl",
+          "confidence": 0.8669,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 7,
+          "bbox": [
+            63.70877456665039,
+            116.46962356567383,
+            25.234790802001953,
+            49.4217643737793
+          ],
+          "category": "fmdym8mxmv",
+          "confidence": 0.0915,
+          "chain_id": 1,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 8,
+          "bbox": [
+            42.05215072631836,
+            343.14599609375,
+            22.43906021118164,
+            28.9625244140625
+          ],
+          "category": "h44zkm9mt8",
+          "confidence": 0.9094,
+          "chain_id": 2,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 9,
+          "bbox": [
+            39.60805892944336,
+            304.5645751953125,
+            18.876625061035156,
+            39.580902099609375
+          ],
+          "category": "6ewkk2w7r1",
+          "confidence": 0.8456,
+          "chain_id": 2,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 10,
+          "bbox": [
+            62.65327072143555,
+            307.3674621582031,
+            21.533306121826172,
+            29.599822998046875
+          ],
+          "category": "jjm889wxay",
+          "confidence": 0.8245,
+          "chain_id": 2,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 11,
+          "bbox": [
+            70.5373306274414,
+            343.0850296020508,
+            15.366157531738281,
+            23.3369140625
+          ],
+          "category": "pkibwuo4bv",
+          "confidence": 0.6931,
+          "chain_id": 2,
+          "order_in_chain": 3,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          7,
+          4
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          6,
+          5
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          8,
+          10
+        ],
+        [
+          5,
+          7
+        ],
+        [
+          9,
+          8
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "chains": [
+        [
+          2,
+          0,
+          1,
+          3
+        ],
+        [
+          6,
+          5,
+          7,
+          4
+        ],
+        [
+          9,
+          8,
+          10,
+          11
+        ]
+      ]
+    },
+    "40.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            76.59229278564453,
+            159.69613647460938,
+            32.87989044189453,
+            65.49263000488281
+          ],
+          "category": "50oggjbzcs",
+          "confidence": 0.9536,
+          "chain_id": 0,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            32.61188507080078,
+            69.11143493652344,
+            32.94104766845703,
+            24.064590454101562
+          ],
+          "category": "p8w7ujqanz",
+          "confidence": 0.9233,
+          "chain_id": 0,
+          "order_in_chain": 6,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            32.41194152832031,
+            35.92811584472656,
+            33.72991180419922,
+            28.032779693603516
+          ],
+          "category": "p77d58vew4",
+          "confidence": 0.8674,
+          "chain_id": 0,
+          "order_in_chain": 5,
+          "is_head": false
+        },
+        {
+          "id": 3,
+          "bbox": [
+            43.49977111816406,
+            98.20365905761719,
+            18.77718734741211,
+            51.53910827636719
+          ],
+          "category": "jbgbxt897u",
+          "confidence": 0.8556,
+          "chain_id": 0,
+          "order_in_chain": 7,
+          "is_head": false
+        },
+        {
+          "id": 4,
+          "bbox": [
+            78.71735763549805,
+            74.50198364257812,
+            25.825458526611328,
+            54.775360107421875
+          ],
+          "category": "q71z8tnnc6",
+          "confidence": 0.8525,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 5,
+          "bbox": [
+            75.24789428710938,
+            16.64615249633789,
+            27.864517211914062,
+            49.21926498413086
+          ],
+          "category": "h32m5ulkit",
+          "confidence": 0.8435,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 6,
+          "bbox": [
+            83.56379699707031,
+            133.41677856445312,
+            20.727920532226562,
+            26.744430541992188
+          ],
+          "category": "h0gzv3styy",
+          "confidence": 0.7824,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 7,
+          "bbox": [
+            41.70692825317383,
+            158.66819763183594,
+            27.785961151123047,
+            46.825042724609375
+          ],
+          "category": "0u6c7rk2ux",
+          "confidence": 0.7089,
+          "chain_id": 0,
+          "order_in_chain": 8,
+          "is_head": false
+        },
+        {
+          "id": 8,
+          "bbox": [
+            66.85668563842773,
+            121.27864837646484,
+            15.903709411621094,
+            31.23462677001953
+          ],
+          "category": "h0gzv3styy",
+          "confidence": 0.0518,
+          "chain_id": 0,
+          "order_in_chain": 4,
+          "is_head": false
+        },
+        {
+          "id": 9,
+          "bbox": [
+            170.44949340820312,
+            73.97248840332031,
+            39.4580078125,
+            65.09901428222656
+          ],
+          "category": "h32m5ulkit",
+          "confidence": 0.9045,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 10,
+          "bbox": [
+            176.40377807617188,
+            141.8427276611328,
+            34.64433288574219,
+            65.888671875
+          ],
+          "category": "d7mczw6osp",
+          "confidence": 0.8971,
+          "chain_id": 1,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 11,
+          "bbox": [
+            183.07225036621094,
+            213.8936004638672,
+            23.459976196289062,
+            36.98106384277344
+          ],
+          "category": "h0gzv3styy",
+          "confidence": 0.7459,
+          "chain_id": 1,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 12,
+          "bbox": [
+            130.20140075683594,
+            156.01319885253906,
+            30.67218017578125,
+            59.01664733886719
+          ],
+          "category": "pa13rewdd9",
+          "confidence": 0.9132,
+          "chain_id": 2,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 13,
+          "bbox": [
+            123.99373626708984,
+            94.31243133544922,
+            35.224143981933594,
+            57.610984802246094
+          ],
+          "category": "h32m5ulkit",
+          "confidence": 0.8773,
+          "chain_id": 2,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 14,
+          "bbox": [
+            132.85458374023438,
+            229.57354736328125,
+            23.413284301757812,
+            36.189208984375
+          ],
+          "category": "h0gzv3styy",
+          "confidence": 0.7553,
+          "chain_id": 2,
+          "order_in_chain": 2,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          9,
+          10
+        ],
+        [
+          10,
+          11
+        ],
+        [
+          2,
+          1
+        ],
+        [
+          3,
+          7
+        ],
+        [
+          5,
+          4
+        ],
+        [
+          4,
+          6
+        ],
+        [
+          13,
+          12
+        ],
+        [
+          6,
+          0
+        ],
+        [
+          8,
+          2
+        ],
+        [
+          0,
+          8
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          12,
+          14
+        ]
+      ],
+      "chains": [
+        [
+          5,
+          4,
+          6,
+          0,
+          8,
+          2,
+          1,
+          3,
+          7
+        ],
+        [
+          9,
+          10,
+          11
+        ],
+        [
+          13,
+          12,
+          14
+        ]
+      ]
+    },
+    "41.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            46.1058349609375,
+            17.9378662109375,
+            28.201744079589844,
+            44.72211456298828
+          ],
+          "category": "qmsdu51da8",
+          "confidence": 0.9373,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 1,
+          "bbox": [
+            48.27609634399414,
+            96.94415283203125,
+            17.56296157836914,
+            5.964202880859375
+          ],
+          "category": "jrzjjh3g1r",
+          "confidence": 0.6035,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        }
+      ],
+      "edges": [],
+      "chains": [
+        [
+          0
+        ],
+        [
+          1
+        ]
+      ]
+    },
+    "42.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            65.45323181152344,
+            59.45981216430664,
+            18.335670471191406,
+            20.887439727783203
+          ],
+          "category": "ay8mkydpb2",
+          "confidence": 0.9136,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            36.963829040527344,
+            59.19328689575195,
+            22.905078887939453,
+            27.855937957763672
+          ],
+          "category": "ghln7uplih",
+          "confidence": 0.869,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            95.02386474609375,
+            60.81820297241211,
+            21.92810821533203,
+            19.890605926513672
+          ],
+          "category": "dhewuxyotl",
+          "confidence": 0.8592,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 3,
+          "bbox": [
+            21.415427207946777,
+            57.052002906799316,
+            14.378588676452637,
+            33.93856334686279
+          ],
+          "category": "i3lktxnh52",
+          "confidence": 0.1325,
+          "chain_id": 0,
+          "order_in_chain": 3,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          0,
+          1
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "chains": [
+        [
+          2,
+          0,
+          1,
+          3
+        ]
+      ]
+    },
+    "43.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [],
+      "edges": [],
+      "chains": []
+    },
+    "44.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            31.90850257873535,
+            56.356163024902344,
+            29.437715530395508,
+            19.47844696044922
+          ],
+          "category": "p77d58vew4",
+          "confidence": 0.8107,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        }
+      ],
+      "edges": [],
+      "chains": [
+        [
+          0
+        ]
+      ]
+    },
+    "45.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            34.38719081878662,
+            41.28335189819336,
+            20.78014850616455,
+            51.56648635864258
+          ],
+          "category": "6dnfyfs9ol",
+          "confidence": 0.8686,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            58.586551666259766,
+            41.836204528808594,
+            20.118797302246094,
+            35.651947021484375
+          ],
+          "category": "4r0g6bx5rc",
+          "confidence": 0.467,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            66.77627182006836,
+            30.0,
+            19.196979522705078,
+            9.740580558776855
+          ],
+          "category": "p8w7ujqanz",
+          "confidence": 0.2447,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        }
+      ],
+      "edges": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          1
+        ]
+      ],
+      "chains": [
+        [
+          2,
+          1,
+          0
+        ]
+      ]
+    },
+    "46.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            53.418739318847656,
+            23.05034828186035,
+            21.227371215820312,
+            29.680513381958008
+          ],
+          "category": "dhewuxyotl",
+          "confidence": 0.9063,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            81.64527893066406,
+            22.93453025817871,
+            18.794052124023438,
+            32.98293113708496
+          ],
+          "category": "h32m5ulkit",
+          "confidence": 0.8917,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 2,
+          "bbox": [
+            51.244564056396484,
+            54.5610237121582,
+            16.30782699584961,
+            22.119876861572266
+          ],
+          "category": "hftl4m18q0",
+          "confidence": 0.8454,
+          "chain_id": 0,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 3,
+          "bbox": [
+            29.614776611328125,
+            27.671707153320312,
+            12.217041015625,
+            24.40674591064453
+          ],
+          "category": "55qv0winah",
+          "confidence": 0.7902,
+          "chain_id": 0,
+          "order_in_chain": 4,
+          "is_head": false
+        },
+        {
+          "id": 4,
+          "bbox": [
+            80.78772735595703,
+            65.43363189697266,
+            16.83989715576172,
+            27.217971801757812
+          ],
+          "category": "0u6c7rk2ux",
+          "confidence": 0.6272,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          1,
+          4
+        ]
+      ],
+      "chains": [
+        [
+          1,
+          4,
+          0,
+          2,
+          3
+        ]
+      ]
+    },
+    "47.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            46.128395080566406,
+            64.11402130126953,
+            31.638893127441406,
+            47.790367126464844
+          ],
+          "category": "ftj0qy2f7b",
+          "confidence": 0.8971,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            55.36837387084961,
+            9.131468772888184,
+            28.812564849853516,
+            42.74869251251221
+          ],
+          "category": "h2mhpxskhk",
+          "confidence": 0.8391,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        }
+      ],
+      "edges": [
+        [
+          1,
+          0
+        ]
+      ],
+      "chains": [
+        [
+          1,
+          0
+        ]
+      ]
+    },
+    "48.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            89.66851043701172,
+            35.32788848876953,
+            22.484542846679688,
+            43.52593994140625
+          ],
+          "category": "m9q3n9zj10",
+          "confidence": 0.9162,
+          "chain_id": 0,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            126.1201171875,
+            103.27767944335938,
+            20.451019287109375,
+            32.97023010253906
+          ],
+          "category": "ay8mkydpb2",
+          "confidence": 0.8929,
+          "chain_id": 1,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            91.91259002685547,
+            83.47235107421875,
+            13.027069091796875,
+            39.67449951171875
+          ],
+          "category": "jbgbxt897u",
+          "confidence": 0.7911,
+          "chain_id": 0,
+          "order_in_chain": 4,
+          "is_head": false
+        },
+        {
+          "id": 3,
+          "bbox": [
+            18.5675048828125,
+            82.45633697509766,
+            17.614482879638672,
+            36.02818298339844
+          ],
+          "category": "h0gzv3styy",
+          "confidence": 0.6609,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 4,
+          "bbox": [
+            51.784149169921875,
+            96.17581176757812,
+            35.26691436767578,
+            35.561126708984375
+          ],
+          "category": "jjm889wxay",
+          "confidence": 0.5198,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 5,
+          "bbox": [
+            27.000099182128906,
+            31.18036651611328,
+            26.109355926513672,
+            41.13490295410156
+          ],
+          "category": "u3lh7tekno",
+          "confidence": 0.3768,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 6,
+          "bbox": [
+            144.3593292236328,
+            90.1120376586914,
+            21.024581909179688,
+            29.674972534179688
+          ],
+          "category": "u7v6rlhp81",
+          "confidence": 0.2912,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 7,
+          "bbox": [
+            120.09210205078125,
+            34.11367702484131,
+            28.132415771484375,
+            56.182358741760254
+          ],
+          "category": "ji97td3npi",
+          "confidence": 0.1172,
+          "chain_id": 0,
+          "order_in_chain": 5,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          4,
+          0
+        ],
+        [
+          3,
+          4
+        ],
+        [
+          2,
+          7
+        ],
+        [
+          6,
+          1
+        ],
+        [
+          0,
+          2
+        ],
+        [
+          5,
+          3
+        ]
+      ],
+      "chains": [
+        [
+          5,
+          3,
+          4,
+          0,
+          2,
+          7
+        ],
+        [
+          6,
+          1
+        ]
+      ]
+    },
+    "49.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            84.6081314086914,
+            155.40234375,
+            23.875648498535156,
+            31.2489013671875
+          ],
+          "category": "74alaf1szs",
+          "confidence": 0.8513,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            95.44825172424316,
+            52.31058216094971,
+            23.16883659362793,
+            51.044859886169434
+          ],
+          "category": "i3lktxnh52",
+          "confidence": 0.5185,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 2,
+          "bbox": [
+            83.98923397064209,
+            110.1893310546875,
+            22.379883766174316,
+            46.345794677734375
+          ],
+          "category": "0avi2tcy0g",
+          "confidence": 0.0573,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ]
+      ],
+      "chains": [
+        [
+          1,
+          2,
+          0
+        ]
+      ]
+    },
+    "50.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            82.23223876953125,
+            23.176252365112305,
+            30.28319549560547,
+            52.77178382873535
+          ],
+          "category": "3wku1ohk1p",
+          "confidence": 0.7585,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        }
+      ],
+      "edges": [],
+      "chains": [
+        [
+          0
+        ]
+      ]
+    },
+    "51.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            176.90843200683594,
+            54.28303146362305,
+            30.814056396484375,
+            49.08872604370117
+          ],
+          "category": "dhewuxyotl",
+          "confidence": 0.8991,
+          "chain_id": 1,
+          "order_in_chain": 4,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            39.441463470458984,
+            129.25332641601562,
+            31.009105682373047,
+            41.37544250488281
+          ],
+          "category": "dhewuxyotl",
+          "confidence": 0.8637,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 2,
+          "bbox": [
+            154.321533203125,
+            59.019264221191406,
+            18.794677734375,
+            34.290802001953125
+          ],
+          "category": "h0gzv3styy",
+          "confidence": 0.8498,
+          "chain_id": 1,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 3,
+          "bbox": [
+            129.32296752929688,
+            110.2205581665039,
+            20.472259521484375,
+            52.819740295410156
+          ],
+          "category": "q71z8tnnc6",
+          "confidence": 0.8481,
+          "chain_id": 1,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 4,
+          "bbox": [
+            145.55523681640625,
+            100.84062957763672,
+            33.76283264160156,
+            63.10344696044922
+          ],
+          "category": "5k1l85d8n2",
+          "confidence": 0.848,
+          "chain_id": 1,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 5,
+          "bbox": [
+            178.24603271484375,
+            109.03448486328125,
+            31.208709716796875,
+            31.930618286132812
+          ],
+          "category": "ihsuhqgmdc",
+          "confidence": 0.8328,
+          "chain_id": 1,
+          "order_in_chain": 5,
+          "is_head": false
+        },
+        {
+          "id": 6,
+          "bbox": [
+            129.57501220703125,
+            59.269248962402344,
+            16.783401489257812,
+            41.17473602294922
+          ],
+          "category": "jbgbxt897u",
+          "confidence": 0.7916,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 7,
+          "bbox": [
+            81.40943908691406,
+            166.09646606445312,
+            30.239532470703125,
+            18.3939208984375
+          ],
+          "category": "8gxzzbv7w8",
+          "confidence": 0.2207,
+          "chain_id": 2,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 8,
+          "bbox": [
+            208.32769012451172,
+            51.311349868774414,
+            10.591026306152344,
+            34.315813064575195
+          ],
+          "category": "55qv0winah",
+          "confidence": 0.179,
+          "chain_id": 1,
+          "order_in_chain": 6,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          2,
+          4
+        ],
+        [
+          4,
+          0
+        ],
+        [
+          5,
+          8
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          6,
+          3
+        ]
+      ],
+      "chains": [
+        [
+          1
+        ],
+        [
+          6,
+          3,
+          2,
+          4,
+          0,
+          5,
+          8
+        ],
+        [
+          7
+        ]
+      ]
+    },
+    "52.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            76.97582244873047,
+            41.348411560058594,
+            15.468307495117188,
+            32.211997985839844
+          ],
+          "category": "ji97td3npi",
+          "confidence": 0.8943,
+          "chain_id": 0,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            96.84101867675781,
+            44.05699920654297,
+            14.123214721679688,
+            20.06983184814453
+          ],
+          "category": "h0gzv3styy",
+          "confidence": 0.8753,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            92.02830505371094,
+            61.81361389160156,
+            21.13373565673828,
+            34.875
+          ],
+          "category": "50oggjbzcs",
+          "confidence": 0.8654,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 3,
+          "bbox": [
+            29.950489044189453,
+            73.85161590576172,
+            17.206707000732422,
+            27.810325622558594
+          ],
+          "category": "b1pjnbqrdr",
+          "confidence": 0.8305,
+          "chain_id": 0,
+          "order_in_chain": 5,
+          "is_head": false
+        },
+        {
+          "id": 4,
+          "bbox": [
+            95.16703033447266,
+            32.020215176045895,
+            15.651374816894531,
+            10.864199496805668
+          ],
+          "category": "pa13rewdd9",
+          "confidence": 0.3814,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 5,
+          "bbox": [
+            47.082746505737305,
+            61.90625190734863,
+            20.83586311340332,
+            37.60958671569824
+          ],
+          "category": "ftf9nvfej5",
+          "confidence": 0.2805,
+          "chain_id": 0,
+          "order_in_chain": 4,
+          "is_head": false
+        },
+        {
+          "id": 6,
+          "bbox": [
+            97.98729705810547,
+            96.52338409423828,
+            19.941741943359375,
+            10.480880737304688
+          ],
+          "category": "8gxzzbv7w8",
+          "confidence": 0.0962,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 7,
+          "bbox": [
+            116.9316635131836,
+            42.36336421966553,
+            6.068336486816406,
+            35.30305194854736
+          ],
+          "category": "1rzrhj2j4j",
+          "confidence": 0.0603,
+          "chain_id": 2,
+          "order_in_chain": 0,
+          "is_head": true
+        }
+      ],
+      "edges": [
+        [
+          1,
+          2
+        ],
+        [
+          2,
+          0
+        ],
+        [
+          0,
+          5
+        ],
+        [
+          5,
+          3
+        ],
+        [
+          4,
+          1
+        ]
+      ],
+      "chains": [
+        [
+          4,
+          1,
+          2,
+          0,
+          5,
+          3
+        ],
+        [
+          6
+        ],
+        [
+          7
+        ]
+      ]
+    },
+    "53.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            134.2634735107422,
+            20.25271987915039,
+            16.181045532226562,
+            34.25817108154297
+          ],
+          "category": "5n30uigzj6",
+          "confidence": 0.9456,
+          "chain_id": 0,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            179.93067932128906,
+            58.84065246582031,
+            20.246719360351562,
+            28.236892700195312
+          ],
+          "category": "dhewuxyotl",
+          "confidence": 0.83,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 2,
+          "bbox": [
+            155.38385772705078,
+            46.16019821166992,
+            27.50110626220703,
+            41.69755172729492
+          ],
+          "category": "a0xx5u34nm",
+          "confidence": 0.3684,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 3,
+          "bbox": [
+            166.7347068786621,
+            91.84400939941406,
+            22.338947296142578,
+            36.981544494628906
+          ],
+          "category": "7grlc2aopw",
+          "confidence": 0.3433,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          2,
+          0
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          1,
+          3
+        ]
+      ],
+      "chains": [
+        [
+          1,
+          3,
+          2,
+          0
+        ]
+      ]
+    },
+    "54.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            49.44120407104492,
+            68.15731811523438,
+            17.302188873291016,
+            24.876708984375
+          ],
+          "category": "ay8mkydpb2",
+          "confidence": 0.8761,
+          "chain_id": 0,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            50.736324310302734,
+            44.754201889038086,
+            16.84514617919922,
+            20.94281578063965
+          ],
+          "category": "mdwfmpr3c8",
+          "confidence": 0.8408,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 2,
+          "bbox": [
+            28.242799758911133,
+            40.10707473754883,
+            19.269346237182617,
+            26.07906723022461
+          ],
+          "category": "dhewuxyotl",
+          "confidence": 0.8358,
+          "chain_id": 0,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 3,
+          "bbox": [
+            27.7183780670166,
+            75.41494750976562,
+            16.52203941345215,
+            30.827926635742188
+          ],
+          "category": "x4t1t00zpg",
+          "confidence": 0.8086,
+          "chain_id": 0,
+          "order_in_chain": 4,
+          "is_head": false
+        },
+        {
+          "id": 4,
+          "bbox": [
+            29.16683864593506,
+            30.00282468786463,
+            18.645014762878418,
+            10.782549953553826
+          ],
+          "category": "50oggjbzcs",
+          "confidence": 0.1234,
+          "chain_id": 0,
+          "order_in_chain": 2,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          1,
+          0
+        ],
+        [
+          2,
+          3
+        ],
+        [
+          0,
+          4
+        ],
+        [
+          4,
+          2
+        ]
+      ],
+      "chains": [
+        [
+          1,
+          0,
+          4,
+          2,
+          3
+        ]
+      ]
+    },
+    "55.jpg": {
+      "pre_annotated": true,
+      "user_modified": false,
+      "characters": [
+        {
+          "id": 0,
+          "bbox": [
+            156.8145751953125,
+            278.71685791015625,
+            17.96026611328125,
+            28.899658203125
+          ],
+          "category": "dhewuxyotl",
+          "confidence": 0.8915,
+          "chain_id": 6,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 1,
+          "bbox": [
+            154.4665870666504,
+            309.36222076416016,
+            23.678234100341797,
+            50.76990509033203
+          ],
+          "category": "jupncpuwyt",
+          "confidence": 0.8867,
+          "chain_id": 6,
+          "order_in_chain": 3,
+          "is_head": false
+        },
+        {
+          "id": 2,
+          "bbox": [
+            159.9967498779297,
+            401.8057861328125,
+            16.726898193359375,
+            30.589385986328125
+          ],
+          "category": "55qv0winah",
+          "confidence": 0.8584,
+          "chain_id": 6,
+          "order_in_chain": 5,
+          "is_head": false
+        },
+        {
+          "id": 3,
+          "bbox": [
+            158.27882766723633,
+            358.20948791503906,
+            31.507648468017578,
+            40.83134460449219
+          ],
+          "category": "xjoc12tti2",
+          "confidence": 0.7582,
+          "chain_id": 6,
+          "order_in_chain": 4,
+          "is_head": false
+        },
+        {
+          "id": 4,
+          "bbox": [
+            120.06468200683594,
+            378.3183898925781,
+            18.06182861328125,
+            33.14056396484375
+          ],
+          "category": "jgofpoxdpd",
+          "confidence": 0.7314,
+          "chain_id": 6,
+          "order_in_chain": 7,
+          "is_head": false
+        },
+        {
+          "id": 5,
+          "bbox": [
+            135.39374351501465,
+            382.8308410644531,
+            21.7662296295166,
+            37.25616455078125
+          ],
+          "category": "353gxm6hd4",
+          "confidence": 0.5107,
+          "chain_id": 6,
+          "order_in_chain": 8,
+          "is_head": false
+        },
+        {
+          "id": 6,
+          "bbox": [
+            112.80094909667969,
+            334.5542297363281,
+            21.256256103515625,
+            10.678985595703125
+          ],
+          "category": "jrzjjh3g1r",
+          "confidence": 0.4772,
+          "chain_id": 0,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 7,
+          "bbox": [
+            88.35741424560547,
+            131.50338745117188,
+            35.362762451171875,
+            52.61451721191406
+          ],
+          "category": "d91rup9lkj",
+          "confidence": 0.9348,
+          "chain_id": 1,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 8,
+          "bbox": [
+            81.47576141357422,
+            185.49887084960938,
+            28.799087524414062,
+            30.522048950195312
+          ],
+          "category": "ftj0qy2f7b",
+          "confidence": 0.9033,
+          "chain_id": 1,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 9,
+          "bbox": [
+            116.03437805175781,
+            138.15646362304688,
+            24.060470581054688,
+            47.21287536621094
+          ],
+          "category": "h2mhpxskhk",
+          "confidence": 0.8985,
+          "chain_id": 1,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 10,
+          "bbox": [
+            133.79408264160156,
+            199.89732360839844,
+            21.980072021484375,
+            12.908843994140625
+          ],
+          "category": "jrzjjh3g1r",
+          "confidence": 0.5124,
+          "chain_id": 2,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 11,
+          "bbox": [
+            104.55553436279297,
+            70.1712875366211,
+            24.81096649169922,
+            48.446632385253906
+          ],
+          "category": "d91rup9lkj",
+          "confidence": 0.9272,
+          "chain_id": 3,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 12,
+          "bbox": [
+            129.55482482910156,
+            73.99783325195312,
+            23.567276000976562,
+            27.788284301757812
+          ],
+          "category": "qmvfvw99v9",
+          "confidence": 0.8967,
+          "chain_id": 3,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 13,
+          "bbox": [
+            92.49119567871094,
+            77.56668853759766,
+            16.638648986816406,
+            26.39093017578125
+          ],
+          "category": "ftj0qy2f7b",
+          "confidence": 0.8738,
+          "chain_id": 3,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 14,
+          "bbox": [
+            144.72799682617188,
+            125.20394897460938,
+            23.31903076171875,
+            14.163558959960938
+          ],
+          "category": "jrzjjh3g1r",
+          "confidence": 0.5708,
+          "chain_id": 4,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 15,
+          "bbox": [
+            197.7332763671875,
+            183.57435607910156,
+            31.721038818359375,
+            40.610260009765625
+          ],
+          "category": "ftj0qy2f7b",
+          "confidence": 0.9217,
+          "chain_id": 5,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 16,
+          "bbox": [
+            203.71957397460938,
+            96.5004653930664,
+            16.184860229492188,
+            36.67023468017578
+          ],
+          "category": "h2mhpxskhk",
+          "confidence": 0.9195,
+          "chain_id": 5,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 17,
+          "bbox": [
+            198.1980438232422,
+            135.39552307128906,
+            30.449310302734375,
+            47.006011962890625
+          ],
+          "category": "d91rup9lkj",
+          "confidence": 0.9123,
+          "chain_id": 5,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 18,
+          "bbox": [
+            165.20767211914062,
+            220.2558135986328,
+            17.35302734375,
+            23.44146728515625
+          ],
+          "category": "a1lmo1xxj5",
+          "confidence": 0.8741,
+          "chain_id": 6,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 19,
+          "bbox": [
+            273.09881591796875,
+            163.66293334960938,
+            15.448211669921875,
+            21.245025634765625
+          ],
+          "category": "a1lmo1xxj5",
+          "confidence": 0.7954,
+          "chain_id": 7,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 20,
+          "bbox": [
+            194.61178588867188,
+            51.96769332885742,
+            24.92645263671875,
+            39.78017807006836
+          ],
+          "category": "d91rup9lkj",
+          "confidence": 0.8993,
+          "chain_id": 8,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 21,
+          "bbox": [
+            175.5603256225586,
+            62.346946716308594,
+            20.819026947021484,
+            29.170982360839844
+          ],
+          "category": "ftj0qy2f7b",
+          "confidence": 0.8985,
+          "chain_id": 8,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 22,
+          "bbox": [
+            199.94207763671875,
+            24.935094833374023,
+            18.822494506835938,
+            22.02652931213379
+          ],
+          "category": "qmvfvw99v9",
+          "confidence": 0.8322,
+          "chain_id": 8,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 23,
+          "bbox": [
+            153.16104125976562,
+            61.17393493652344,
+            19.557586669921875,
+            10.741218566894531
+          ],
+          "category": "jrzjjh3g1r",
+          "confidence": 0.4247,
+          "chain_id": 9,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 24,
+          "bbox": [
+            202.45547103881836,
+            95.22520446777344,
+            15.75982666015625,
+            7.7747955322265625
+          ],
+          "category": "hftl4m18q0",
+          "confidence": 0.2295,
+          "chain_id": 10,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 25,
+          "bbox": [
+            159.6193084716797,
+            247.72926330566406,
+            17.496932983398438,
+            29.493698120117188
+          ],
+          "category": "rzfokwkc7a",
+          "confidence": 0.8809,
+          "chain_id": 6,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 26,
+          "bbox": [
+            75.5194320678711,
+            284.59844970703125,
+            23.860260009765625,
+            48.673004150390625
+          ],
+          "category": "8p0clmx851",
+          "confidence": 0.7857,
+          "chain_id": 11,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 27,
+          "bbox": [
+            96.85208129882812,
+            290.5831604003906,
+            15.391937255859375,
+            49.55242919921875
+          ],
+          "category": "7grlc2aopw",
+          "confidence": 0.6723,
+          "chain_id": 11,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 28,
+          "bbox": [
+            122.11517333984375,
+            280.76763916015625,
+            19.661483764648438,
+            11.55438232421875
+          ],
+          "category": "jrzjjh3g1r",
+          "confidence": 0.566,
+          "chain_id": 12,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 29,
+          "bbox": [
+            154.77635192871094,
+            433.2490234375,
+            27.002685546875,
+            64.2060546875
+          ],
+          "category": "446qjw4xgi",
+          "confidence": 0.9657,
+          "chain_id": 6,
+          "order_in_chain": 6,
+          "is_head": false
+        },
+        {
+          "id": 30,
+          "bbox": [
+            65.63865661621094,
+            424.07647705078125,
+            19.9591064453125,
+            50.383758544921875
+          ],
+          "category": "cv483h1fw2",
+          "confidence": 0.8968,
+          "chain_id": 13,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 31,
+          "bbox": [
+            51.100990295410156,
+            422.5784606933594,
+            17.780960083007812,
+            51.82745361328125
+          ],
+          "category": "c40r3zyq5t",
+          "confidence": 0.8301,
+          "chain_id": 13,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 32,
+          "bbox": [
+            92.85618591308594,
+            414.1678161621094,
+            23.10266876220703,
+            12.796539306640625
+          ],
+          "category": "jrzjjh3g1r",
+          "confidence": 0.6794,
+          "chain_id": 14,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 33,
+          "bbox": [
+            81.20366668701172,
+            350.09692573547363,
+            23.420211791992188,
+            48.93699836730957
+          ],
+          "category": "7grlc2aopw",
+          "confidence": 0.742,
+          "chain_id": 15,
+          "order_in_chain": 0,
+          "is_head": true
+        },
+        {
+          "id": 34,
+          "bbox": [
+            62.09404373168945,
+            350.5479431152344,
+            16.680011749267578,
+            43.96441650390625
+          ],
+          "category": "fom5bv844r",
+          "confidence": 0.7417,
+          "chain_id": 15,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 35,
+          "bbox": [
+            281.6135559082031,
+            184.95130920410156,
+            21.543212890625,
+            41.95915222167969
+          ],
+          "category": "4lgdy5a4ta",
+          "confidence": 0.9381,
+          "chain_id": 7,
+          "order_in_chain": 1,
+          "is_head": false
+        },
+        {
+          "id": 36,
+          "bbox": [
+            303.7716369628906,
+            349.5262451171875,
+            33.104095458984375,
+            22.987213134765625
+          ],
+          "category": "p8w7ujqanz",
+          "confidence": 0.9142,
+          "chain_id": 7,
+          "order_in_chain": 4,
+          "is_head": false
+        },
+        {
+          "id": 37,
+          "bbox": [
+            288.5829772949219,
+            231.2163543701172,
+            23.360382080078125,
+            38.84342956542969
+          ],
+          "category": "dhewuxyotl",
+          "confidence": 0.8899,
+          "chain_id": 7,
+          "order_in_chain": 2,
+          "is_head": false
+        },
+        {
+          "id": 38,
+          "bbox": [
+            322.6561279296875,
+            375.3932800292969,
+            17.36492919921875,
+            28.416656494140625
+          ],
+          "category": "55qv0winah",
+          "confidence": 0.8687,
+          "chain_id": 7,
+          "order_in_chain": 5,
+          "is_head": false
+        },
+        {
+          "id": 39,
+          "bbox": [
+            297.4312744140625,
+            277.02142333984375,
+            26.0283203125,
+            66.69699096679688
+          ],
+          "category": "jupncpuwyt",
+          "confidence": 0.7016,
+          "chain_id": 7,
+          "order_in_chain": 3,
+          "is_head": false
+        }
+      ],
+      "edges": [
+        [
+          22,
+          20
+        ],
+        [
+          39,
+          36
+        ],
+        [
+          17,
+          15
+        ],
+        [
+          1,
+          3
+        ],
+        [
+          29,
+          4
+        ],
+        [
+          37,
+          39
+        ],
+        [
+          2,
+          29
+        ],
+        [
+          4,
+          5
+        ],
+        [
+          18,
+          25
+        ],
+        [
+          9,
+          7
+        ],
+        [
+          0,
+          1
+        ],
+        [
+          25,
+          0
+        ],
+        [
+          11,
+          13
+        ],
+        [
+          19,
+          35
+        ],
+        [
+          33,
+          34
+        ],
+        [
+          12,
+          11
+        ],
+        [
+          3,
+          2
+        ],
+        [
+          35,
+          37
+        ],
+        [
+          20,
+          21
+        ],
+        [
+          27,
+          26
+        ],
+        [
+          7,
+          8
+        ],
+        [
+          36,
+          38
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          16,
+          17
+        ]
+      ],
+      "chains": [
+        [
+          6
+        ],
+        [
+          9,
+          7,
+          8
+        ],
+        [
+          10
+        ],
+        [
+          12,
+          11,
+          13
+        ],
+        [
+          14
+        ],
+        [
+          16,
+          17,
+          15
+        ],
+        [
+          18,
+          25,
+          0,
+          1,
+          3,
+          2,
+          29,
+          4,
+          5
+        ],
+        [
+          19,
+          35,
+          37,
+          39,
+          36,
+          38
+        ],
+        [
+          22,
+          20,
+          21
+        ],
+        [
+          23
+        ],
+        [
+          24
+        ],
+        [
+          27,
+          26
+        ],
+        [
+          28
+        ],
+        [
+          30,
+          31
+        ],
+        [
+          32
+        ],
+        [
+          33,
+          34
+        ]
+      ]
+    }
+  },
+  "_version": 106
+}

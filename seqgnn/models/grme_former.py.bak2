@@ -1,0 +1,446 @@
+import torch.nn as nn
+import torch
+from torch_geometric.utils import to_dense_batch
+import torch.nn.functional as F
+from .utils import pairwise_geometry_layout, apply_module_on_valid_tokens, apply_module_on_valid_pairs
+from .backbones import SetAwareFeatureFusion
+from .graph_structure_gnn import build_structure_extra_module
+
+
+class OBIMDGraphModelV5(nn.Module):
+    """V5: root-slot hierarchy + geometry-aware attention + explicit edge tokens."""
+
+    def __init__(
+        self,
+        num_classes,
+        d_model=256,
+        nhead=8,
+        local_layers=8,
+        dim_feedforward=512,
+        num_root_slots=32,
+        use_set_fusion: bool = True,
+        use_local_encoder: bool = True,
+        use_root_slot: bool = True,
+        use_geom_attn: bool = True,
+        use_edge_token: bool = True,
+        use_prev_link: bool = True,
+        moe_num_experts: int = 3,
+        structure_extra_module: str = "geom",
+    ):
+        super().__init__()
+
+        self.use_set_fusion = use_set_fusion
+        self.use_local_encoder = use_local_encoder
+        self.use_root_slot = use_root_slot
+        self.use_geom_attn = use_geom_attn
+        self.use_edge_token = use_edge_token
+        self.use_prev_link = use_prev_link
+        self.gumbel_tau_root = 1.0
+        self.gumbel_tau_head_gate = 1.0
+        self.gumbel_tau_link_gate = 1.0
+        self.moe_num_experts = max(1, int(moe_num_experts))
+        self.nhead = nhead
+
+        self.label_emb = nn.Embedding(num_classes + 1, d_model // 2)
+        
+        self.label_node_encoder = nn.Sequential(
+            nn.Linear(d_model // 2, d_model // 2),
+            nn.GELU(),
+            nn.Linear(d_model // 2, d_model),
+        )
+
+        self.label_proj = nn.Linear(d_model // 2, d_model)
+        self.geom_proj = nn.Linear(d_model // 2, d_model)
+        # 坐标直连投影: use_geom_attn=False 时, bbox→MLP→加到 embedding 上替代几何注意力
+        self.coord_proj = nn.Sequential(
+            nn.Linear(4, d_model),
+            nn.GELU(),
+            nn.Linear(d_model, d_model),
+        )
+        self.cascade_gate = nn.Sequential(
+            nn.Linear(2 * d_model, d_model),
+            nn.GELU(),
+            nn.Linear(d_model, d_model),
+            nn.Sigmoid(),
+        )
+
+            
+        if self.use_root_slot:
+            # 正交初始化防止 collapse: QR 分解确保初始 slot 互相正交
+            slots_init = torch.randn(num_root_slots, d_model) * 0.02
+            Q, _ = torch.linalg.qr(slots_init.T)
+            self.root_slots = nn.Parameter(Q.T.unsqueeze(0) * 0.02)
+            self.slot_norm = nn.LayerNorm(d_model)
+
+        
+        self.structure_extra_module = build_structure_extra_module(
+            structure_extra_module,
+            num_layers=local_layers,
+            d_model=d_model,
+            num_heads=nhead,
+            geom_dim=8,
+            dim_ff=dim_feedforward,
+            dropout=0.1,
+            moe_num_experts=self.moe_num_experts,
+            moe_topk=2,
+        )
+        
+    
+        assert d_model % nhead == 0, "d_model must be divisible by nhead for edge token construction"
+        self.edge_mlp_k_eos = nn.Sequential(
+            nn.Linear(d_model, d_model * 4),
+            nn.GELU(),
+            nn.Linear(d_model * 4, d_model),
+            nn.GELU(),
+        )
+        
+        self.edge_mlp_k_bos = nn.Sequential(
+            nn.Linear(d_model, d_model * 4),
+            nn.GELU(),
+            nn.Linear(d_model * 4, d_model),
+            nn.GELU(),
+        )
+        
+        self.edge_mlp_q = nn.Sequential(
+            nn.Linear(d_model, d_model * 4),
+            nn.GELU(),
+            nn.Linear(d_model * 4, d_model),
+            nn.GELU(),
+        )
+        # self.edge_pos_proj = nn.Linear(8, d_model)
+        # self.edge_norm = nn.LayerNorm(d_model)
+    
+
+        self.head_classifier = nn.Sequential(
+            nn.Linear(d_model, d_model * 2),
+            nn.GELU(),
+            nn.Linear(d_model * 2, 1),
+        )
+        self.bos_token = nn.Parameter(torch.randn(1, 1, d_model) * 0.02)
+        self.eos_token = nn.Parameter(torch.randn(1, 1, d_model) * 0.02)
+        self.eos_geom = nn.Parameter(torch.randn(1, 1, 1, 8) * 0.02)
+        
+        self.head_group_proj = nn.Sequential(
+            nn.Linear(d_model, d_model * 2),
+            nn.GELU(),
+            nn.Linear(d_model * 2, d_model),
+        )
+        self.head_gate_proj = nn.Sequential(
+            nn.Linear(d_model * 2, d_model),
+            nn.GELU(),
+            nn.Linear(d_model, 1),
+            nn.Sigmoid(),
+        )
+        self.feat_fusion_norm = nn.LayerNorm(d_model)
+        self.link_classifier = nn.Sequential(
+            nn.Linear(self.nhead, self.nhead * 4),
+            nn.GELU(),
+            nn.Linear(self.nhead * 4, self.nhead * 2),
+            nn.GELU(),
+            nn.Linear(self.nhead * 2, 1),
+        )
+        self.prev_link_classifier = nn.Sequential(
+            nn.Linear(self.nhead, self.nhead * 4),
+            nn.GELU(),
+            nn.Linear(self.nhead * 4, self.nhead * 2),
+            nn.GELU(),
+            nn.Linear(self.nhead * 2, 1),
+        )
+        
+        # 解码适配器: 在 gate 注入后、edge token 构建前，增加非线性容量来分离 gate 信号
+        self.feat_decode_adapter = nn.Sequential(
+            nn.Linear(d_model, d_model * 2),
+            nn.GELU(),
+            nn.Linear(d_model * 2, d_model),
+        )
+
+        # 简单 link 分类器: 当 use_edge_token=False 时的 fallback
+        self.simple_link_classifier = nn.Sequential(
+            nn.Linear(d_model * 2, d_model * 2),
+            nn.GELU(),
+            nn.Linear(d_model * 2, 1),
+        )
+        self.simple_prev_link_classifier = nn.Sequential(
+            nn.Linear(d_model * 2, d_model * 2),
+            nn.GELU(),
+            nn.Linear(d_model * 2, 1),
+        )
+        # 简单路径下的 EOS/终止偏置
+        self.simple_eos_bias = nn.Parameter(torch.zeros(1))
+
+        self.root_proj = nn.Sequential(
+            nn.Linear(d_model, d_model * 2),
+            nn.GELU(),
+            nn.Linear(d_model * 2, d_model),
+        )
+        self.last_aux = {}
+
+    def _encode_nodes(self, x_bbox, x_cls, batch_idx):
+        # construct initial node features with geometry and class, and compute masks
+        emb_cls = self.label_emb(x_cls)
+        emb_cls_dense, mask = to_dense_batch(emb_cls, batch_idx)
+        bbox_dense, _ = to_dense_batch(x_bbox, batch_idx)
+        
+        bsz = emb_cls_dense.shape[0]
+        
+        geom = pairwise_geometry_layout(bbox_dense, mask)
+        cls_feat = apply_module_on_valid_tokens(self.label_node_encoder, emb_cls_dense, mask)
+        
+        pair_valid = mask.unsqueeze(2) & mask.unsqueeze(1)
+        eos_feat = self.eos_token.expand(bsz, 1, -1)
+        bos_feat = self.bos_token.expand(bsz, 1, -1)
+        
+        return cls_feat, mask, geom, pair_valid, eos_feat, bos_feat
+    
+    def _build_edge_tokens(self, node_feat, mask, bos_feat, eos_feat):
+        bsz, n, d_model = node_feat.shape
+        mask_cat = torch.cat([torch.ones((bsz, 1), device=mask.device, dtype=torch.bool), mask], dim=1)
+        node_feat_k_bos = torch.cat([bos_feat, node_feat], dim=1)
+        node_feat_k_bos = apply_module_on_valid_tokens(self.edge_mlp_k_bos, node_feat_k_bos, mask_cat)
+        
+        node_feat_k_eos = torch.cat([eos_feat, node_feat], dim=1)
+        node_feat_k_eos = apply_module_on_valid_tokens(self.edge_mlp_k_eos, node_feat_k_eos, mask_cat)
+        
+        
+        
+        node_feat_k_bos = node_feat_k_bos.reshape(bsz, (n + 1), d_model // self.nhead, self.nhead).permute(0, 3, 1, 2).contiguous()
+        node_feat_k_eos = node_feat_k_eos.reshape(bsz, (n + 1), d_model // self.nhead, self.nhead).permute(0, 3, 1, 2).contiguous()
+        
+        node_feat_q = apply_module_on_valid_tokens(self.edge_mlp_q, node_feat, mask)
+        node_feat_q = node_feat_q.reshape(bsz, n, d_model // self.nhead, self.nhead).permute(0, 3, 1, 2).contiguous()
+        
+        
+        edge_feat_bos = torch.einsum("bhid,bhjd->bhij", node_feat_q, node_feat_k_bos)
+        edge_feat_bos = edge_feat_bos / ((d_model // self.nhead) ** 0.5)
+        edge_feat_bos = edge_feat_bos.permute(0, 2, 3, 1).contiguous()  # (bsz, n, n, nhead)
+        
+        edge_feat_eos = torch.einsum("bhid,bhjd->bhij", node_feat_q, node_feat_k_eos)
+        edge_feat_eos = edge_feat_eos / ((d_model // self.nhead) ** 0.5)
+        edge_feat_eos = edge_feat_eos.permute(0, 2, 3, 1).contiguous()  # (bsz, n, n, nhead)
+        
+        return edge_feat_bos, edge_feat_eos
+
+    def _run_edge_transformer_sparse(self, edge_flat: torch.Tensor, edge_pad_mask: torch.Tensor) -> torch.Tensor:
+        bsz, seq_len, d_model = edge_flat.shape
+        if not (~edge_pad_mask).any():
+            return edge_flat.new_zeros(edge_flat.shape)
+
+        out_flat = edge_flat.new_zeros(edge_flat.shape)
+        for b in range(bsz):
+            valid = ~edge_pad_mask[b]
+            if not valid.any():
+                continue
+            edge_valid = edge_flat[b, valid].unsqueeze(0)
+            edge_valid = self.edge_transformer(edge_valid)
+            out_flat[b, valid] = edge_valid.squeeze(0)
+        return out_flat
+
+    def forward(self, x_bbox, x_cls, batch_idx, topk=12):
+        cls_feat, mask, geom, pair_valid, eos_feat, bos_feat = self._encode_nodes(x_bbox, x_cls, batch_idx)
+        
+        # use_geom_attn=False 时: 坐标直连投影替代几何注意力
+        if not self.use_geom_attn:
+            bbox_dense, _ = to_dense_batch(x_bbox, batch_idx)
+            coord_feat = self.coord_proj(bbox_dense)  # (bsz, n, d_model)
+            cls_feat = cls_feat + coord_feat
+        
+        # as feature extractor, run a few layers of transformer with local attention
+        # append EOS as an extra token and expand pair geometry/mask to (N+1, N+1)
+        bsz, n, _ = cls_feat.shape
+        bos_eos_with_cls_feat = torch.cat([bos_feat, eos_feat, cls_feat], dim=1)
+        bos_eos_mask = torch.cat(
+            [torch.ones((bsz, 2), device=mask.device, dtype=torch.bool), mask],
+            dim=1,
+        )
+
+        bos_eos_pair = torch.ones((bsz, 2, 2), device=mask.device, dtype=torch.bool)
+        bos_eos_to_nodes = torch.ones((bsz, 2, n), device=mask.device, dtype=torch.bool)
+        nodes_to_bos_eos = torch.ones((bsz, n, 2), device=mask.device, dtype=torch.bool)
+        top_neighbor = torch.cat([bos_eos_pair, bos_eos_to_nodes], dim=2)
+        bottom_neighbor = torch.cat([nodes_to_bos_eos, pair_valid], dim=2)
+        bos_eos_pair_valid = torch.cat([top_neighbor, bottom_neighbor], dim=1)
+
+        bos_eos_geom = self.eos_geom.expand(bsz, 1, 1, geom.shape[-1])
+        bos_eos_to_nodes_geom = bos_eos_geom.expand(bsz, 2, n, geom.shape[-1])
+        nodes_to_bos_eos_geom = bos_eos_geom.expand(bsz, n, 2, geom.shape[-1])
+        bos_eos_geom = self.eos_geom.expand(bsz, 2, 2, geom.shape[-1])
+        
+        top_geom = torch.cat([bos_eos_geom, bos_eos_to_nodes_geom], dim=2)
+        bottom_geom = torch.cat([nodes_to_bos_eos_geom, geom], dim=2)
+        bos_eos_geom_with_geom = torch.cat([top_geom, bottom_geom], dim=1)
+
+        feat_with_bos_eos = self.structure_extra_module(
+            bos_eos_with_cls_feat,
+            mask=bos_eos_mask,
+            geom=bos_eos_geom_with_geom if self.use_geom_attn else torch.zeros_like(bos_eos_geom_with_geom),
+            neighbor_mask=bos_eos_pair_valid,
+        )
+        structure_aux = getattr(self.structure_extra_module, "last_aux", {})
+        eos_feat = feat_with_bos_eos[:, 1:2, :]
+        bos_feat = feat_with_bos_eos[:, :1, :]
+        feat = feat_with_bos_eos[:, 2:, :]
+
+        slot_diversity_loss = feat.new_zeros(())  # 默认值，use_root_slot=True 时覆盖
+
+        if self.use_root_slot:
+            bsz = feat.shape[0]
+            root_slots = self.root_slots.expand(bsz, -1, -1)
+            root_slots = self.slot_norm(root_slots)  # 只做 per-slot LayerNorm, 不做共享投影 (避免 collapse)
+            
+            # Slot 多样性正则: 惩罚 slot 之间的高余弦相似度, 防止坍缩为同一向量
+            if self.training:
+                slots_normed = F.normalize(root_slots[0:1], dim=-1)  # (1, S, d)
+                slot_sim = torch.matmul(slots_normed, slots_normed.transpose(1, 2))  # (1, S, S)
+                off_diag = torch.triu(torch.ones_like(slot_sim), diagonal=1).bool()
+                slot_diversity_loss = slot_sim[off_diag].pow(2).mean()
+            else:
+                slot_diversity_loss = root_slots.new_zeros(())
+            
+            root_query = apply_module_on_valid_tokens(self.root_proj, feat, mask)
+            # root_query = F.normalize(root_query, dim=-1)
+            # root_proto = F.normalize(root_slots, dim=-1)
+            root_logits = torch.matmul(root_query, root_slots.transpose(1, 2))
+            root_logits = root_logits.masked_fill(~mask.unsqueeze(-1), -1e9)
+            if self.training:
+                root_assign = F.gumbel_softmax(
+                    root_logits,
+                    tau=self.gumbel_tau_root,
+                    hard=True,
+                    dim=-1,
+                )
+            else:
+                root_assign = F.one_hot(
+                    root_logits.argmax(dim=-1),
+                    num_classes=root_slots.shape[1],
+                ).to(root_logits.dtype)
+
+            root_assign = root_assign * mask.unsqueeze(-1).float()
+            root_ctx = torch.matmul(root_assign, root_slots)
+        else:
+            root_logits = None
+            root_slots = None
+            root_ctx = torch.zeros_like(feat)
+
+        head_feat = root_ctx + feat
+        head_feat = head_feat.masked_fill(~mask.unsqueeze(-1), 0.0)
+
+        # shape: (bsz, n, 1)
+        head_logits = apply_module_on_valid_tokens(self.head_classifier, head_feat, mask)
+        # shape: (bsz, n, d_model)
+        head_group_repr = apply_module_on_valid_tokens(self.head_group_proj, head_feat, mask)
+        
+        # ---------- B+C 合并: 可学习门控 + normalize + 凸组合 ----------
+        # 先保存未归一化的版本供 loss 使用 (兼容现有 loss 函数中的 F.normalize)
+        head_group_repr_raw = head_group_repr  # (bsz, n, d_model)
+        
+        # normalize: 与 loss 侧一致, 使模长可控
+        head_group_repr_norm = F.normalize(head_group_repr_raw, dim=-1)  # (bsz, n, d_model)
+        
+        # C: 可学习门控 (concat feat + normalized group repr → gate)
+        head_gate = self.head_gate_proj(
+            torch.cat([feat, head_group_repr_norm], dim=-1)
+        )  # (bsz, n, 1), ∈ [0, 1]
+        
+        # 方案1: 熵置信度加权 —— head 预测越不确定, gate 越弱
+        # p≈0.5 时 entropy≈0.693, confidence≈0.5; p→0/1 时 confidence→1
+        head_prob = torch.sigmoid(head_logits)  # (bsz, n, 1)
+        head_entropy = -(head_prob * torch.log(head_prob + 1e-8) +
+                         (1 - head_prob) * torch.log(1 - head_prob + 1e-8))
+        head_confidence = torch.exp(-head_entropy)  # ∈ [0.37, 1.0]
+        head_gate = head_gate * head_confidence
+        
+        # 方案3: 长度自适应衰减 —— 长序列 head 预测不可靠, 整体减弱 gate
+        # n=5→decay=1.0, n=10→0.71, n=15→0.58, n=20→0.50
+        n_valid = mask.sum(dim=1, keepdim=True).float().clamp(min=1)  # (bsz, 1)
+        length_decay = torch.sqrt(5.0 / n_valid).clamp(max=1.0)       # (bsz, 1)
+        head_gate = head_gate * length_decay.unsqueeze(-1)
+        
+        # B: 凸组合 feat = feat * (1-gate) + group_repr * gate
+        feat = feat.masked_fill(~mask.unsqueeze(-1), 0.0)
+        head_group_repr_norm = head_group_repr_norm.masked_fill(~mask.unsqueeze(-1), 0.0)
+        feat = feat * (1.0 - head_gate) + head_group_repr_norm * head_gate
+        
+        # 融合后 LayerNorm 稳定分布
+        feat = self.feat_fusion_norm(
+            feat.reshape(-1, feat.shape[-1])
+        ).view_as(feat)
+        feat = feat.masked_fill(~mask.unsqueeze(-1), 0.0)
+        # ----------------------------------------------------------------
+        
+        # 解码适配器: 给下游 edge token 构建增加非线性容量来分离 gate 信号
+        feat = feat + apply_module_on_valid_tokens(self.feat_decode_adapter, feat, mask)
+        feat = feat.masked_fill(~mask.unsqueeze(-1), 0.0)
+        
+        # construct edge features and classify edges
+        if self.use_edge_token:
+            edge_feat_bos, edge_feat_eos = self._build_edge_tokens(feat, mask, bos_feat, eos_feat)
+            bsz_edge, n_edge, _, _ = edge_feat_bos.shape
+            
+            full_target_mask = torch.zeros((bsz_edge, n_edge, n_edge + 1), device=mask.device, dtype=torch.bool)
+            full_target_mask[:, :, 1:] = pair_valid
+            full_target_mask[:, :, 0] = pair_valid[:, :, 0]
+            edge_logits_nodes = apply_module_on_valid_pairs(
+                self.link_classifier, edge_feat_eos, full_target_mask
+            ).squeeze(-1)
+            link_logits = edge_logits_nodes.masked_fill(~full_target_mask, -1e9)
+
+            if self.use_prev_link:
+                prev_edge_logits_nodes = apply_module_on_valid_pairs(
+                    self.prev_link_classifier, edge_feat_bos, full_target_mask
+                ).squeeze(-1)
+                prev_link_logits = prev_edge_logits_nodes.masked_fill(~full_target_mask, -1e9)
+            else:
+                prev_link_logits = None
+        else:
+            # Simple pairwise MLP fallback: cat [feat_i, feat_j] → score
+            # 列顺序与 edge_token 路径一致: col 0 = EOS, cols 1..n = nodes
+            feat_i = feat.unsqueeze(2).expand(-1, -1, n, -1)  # (bsz, n, n, d)
+            feat_j = feat.unsqueeze(1).expand(-1, n, -1, -1)  # (bsz, n, n, d)
+            pair_feat = torch.cat([feat_i, feat_j], dim=-1)   # (bsz, n, n, 2d)
+            
+            link_logits_raw = self.simple_link_classifier(pair_feat).squeeze(-1)  # (bsz, n, n)
+            link_logits_raw = link_logits_raw.masked_fill(~pair_valid, -1e9)
+            # EOS 放在 col 0, nodes 放在 cols 1..n
+            eos_col = self.simple_eos_bias.expand(bsz, n, 1)
+            link_logits = torch.cat([eos_col, link_logits_raw], dim=-1)  # (bsz, n, n+1)
+            full_target_mask_simple = torch.cat([
+                mask.unsqueeze(-1),  # col 0: all valid can link to EOS
+                pair_valid,          # cols 1..n: pairwise
+            ], dim=-1)
+            link_logits = link_logits.masked_fill(~full_target_mask_simple, -1e9)
+            
+            if self.use_prev_link:
+                prev_link_logits_raw = self.simple_prev_link_classifier(pair_feat).squeeze(-1)
+                prev_link_logits_raw = prev_link_logits_raw.masked_fill(~pair_valid, -1e9)
+                prev_eos_col = self.simple_eos_bias.expand(bsz, n, 1)
+                prev_link_logits = torch.cat([prev_eos_col, prev_link_logits_raw], dim=-1)
+                prev_link_logits = prev_link_logits.masked_fill(~full_target_mask_simple, -1e9)
+            else:
+                prev_link_logits = None
+        
+        link_logits = torch.nan_to_num(link_logits, nan=-1e9, posinf=1e4, neginf=-1e9)
+        if prev_link_logits is not None:
+            prev_link_logits = torch.nan_to_num(prev_link_logits, nan=-1e9, posinf=1e4, neginf=-1e9)
+        
+        link_logits = torch.cat(
+            [link_logits[:, :, 1:], link_logits[:, :, :1]], dim=2
+        )
+        if prev_link_logits is not None:
+            prev_link_logits = torch.cat(
+                [prev_link_logits[:, :, 1:], prev_link_logits[:, :, :1]], dim=2
+            )
+        
+        self.last_aux = {
+            "root_logits": root_logits,
+            "root_slots": root_slots,
+            "bos_token_feat": bos_feat,
+            "eos_token_feat": eos_feat,
+            "head_group_repr": head_group_repr_raw,  # 未归一化, loss 中自行 F.normalize
+            "prev_link_logits": prev_link_logits,
+            "slot_diversity_loss": slot_diversity_loss,
+        }
+        if isinstance(structure_aux, dict):
+            for k, v in structure_aux.items():
+                self.last_aux[k] = v
+                
+        return head_logits, link_logits, mask
