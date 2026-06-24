@@ -13,8 +13,8 @@ module.exports = {
     {
       name: 'frontend',
       cwd: './frontend',
-      script: 'npm.cmd',
-      args: 'run dev',
+      script: 'node_modules/vite/bin/vite.js',
+      interpreter: 'node',
       watch: false,
     },
   ],
