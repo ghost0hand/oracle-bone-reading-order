@@ -80,7 +80,7 @@ DEFAULT_DECODE_BEAM_MAX_CANDIDATES = int(os.environ.get("ANNOTATION_DECODE_BEAM_
 
 # ---- Server settings ----
 HOST = os.environ.get("ANNOTATION_HOST", "0.0.0.0")
-PORT = int(os.environ.get("ANNOTATION_PORT", "8000"))
+PORT = int(os.environ.get("ANNOTATION_PORT", "8800"))
 
 # Storage root for user projects
 PROJECTS_ROOT = _PROJECT_ROOT / "backend" / "projects"

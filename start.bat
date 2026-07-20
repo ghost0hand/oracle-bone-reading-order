@@ -42,9 +42,9 @@ echo ============================================
 pm2 status
 echo ============================================
 echo.
-echo  Backend:  http://localhost:8000
+echo  Backend:  http://localhost:8800
 echo  Frontend: http://localhost:5173
-echo  API Docs: http://localhost:8000/docs
+echo  API Docs: http://localhost:8800/docs
 echo.
 echo  Commands:
 echo    pm2 log       - View logs
