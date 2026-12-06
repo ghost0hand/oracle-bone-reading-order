@@ -12,23 +12,17 @@
 
 ## 权重（不在仓库中）
 
-两个权重各约 130 MB，体积过大，因此**不随仓库分发**，`weights/` 目录下默认是空的。
+权重文件约 130 MB，体积过大，因此**不随仓库分发**，`weights/` 目录下默认是空的。
 请用 OBIMD 的目标检测任务训练：
 
 ```
 https://github.com/libang1991/OBIMD/tree/main/tasks/object_detection
 ```
 
-训练完成后把权重放到：
-
-```
-rubbingdet/weights/stage1_best.pt
-rubbingdet/weights/stage2_tapian.pt
-```
-
-也可以在构造 `RubbingDet` 时用 `stage1_weights=` / `stage2_weights=` 指向其他位置。
-运行前还需要安装 `ultralytics`（`pip install ultralytics`）。没有权重时，标注工具仍可
-启动并手动标注，只有预标注（检测）功能不可用。
+训练完成后按 `detector.py` 中的默认路径放置权重（见上「目录结构」），也可以用
+`stage1_weights=` / `stage2_weights=` 指向其他位置。运行前还需要安装
+`ultralytics`（`pip install ultralytics`）。没有权重时，标注工具仍可启动并手动标注，
+只有预标注（检测）功能不可用。
 
 ## 快速使用
 

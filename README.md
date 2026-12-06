@@ -67,7 +67,7 @@ The full pipeline recording (character detection → reading order) is here:
 | Frozen split | [`grmt/datas/splits/seed42.json`](grmt/datas/splits/seed42.json) |
 | Annotation backend | [`backend/`](backend) |
 | Annotation frontend | [`frontend/`](frontend) |
-| Character detector | [`rubbingdet/`](rubbingdet) — weights not included, train them on OBIMD |
+| Character detector | [`rubbingdet/`](rubbingdet) — YOLO weights not included |
 | Baselines | [`seqgnn/`](seqgnn) |
 
 ---
@@ -112,14 +112,14 @@ create or modify directed chains, compare predictions with annotations, validate
 structural constraints, and export the corrected forest in the same schema as
 `data.json`.
 
-> **Detector weights are not included.** Pre-annotation needs
-> `rubbingdet/weights/stage1_best.pt` and `stage2_tapian.pt` (~130 MB each), so they
-> are not tracked in git; `ultralytics` is required as well
-> (`pip install ultralytics`). Train them with the OBIMD object-detection task
-> ([libang1991/OBIMD · tasks/object_detection](https://github.com/libang1991/OBIMD/tree/main/tasks/object_detection))
-> and drop them at those paths (or pass `stage1_weights=` / `stage2_weights=` to
-> `RubbingDet`). Without them the tool still starts and manual annotation works;
-> only *pre-annotate* is unavailable.
+> **Detector weights are not included.** Pre-annotation runs the YOLO detector in
+> [`rubbingdet/`](rubbingdet), and its weights are not tracked in git
+> (`ultralytics` is required: `pip install ultralytics`). Train the detector with
+> the object-detection task of
+> [libang1991/OBIMD](https://github.com/libang1991/OBIMD/tree/main/tasks/object_detection)
+> and place the weights where `RubbingDet` expects them (see
+> [`rubbingdet/README.md`](rubbingdet/README.md)). Without them the tool still
+> starts and manual annotation works; only *pre-annotate* is unavailable.
 
 - **Projects** — create from an image batch, browse thumbnails, delete.
 - **Pre-annotation** — one click runs detection + reading-order prediction as a draft.
