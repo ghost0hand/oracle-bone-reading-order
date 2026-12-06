@@ -1,0 +1,36 @@
+# data (keep splits / annotations, drop the payload)
+datas/raw/
+datas/processed/
+datas/**/*.zip
+datas/**/*.tar*
+datas/**/*.h5
+datas/**/*.npy
+
+# experiment outputs
+runs/
+scratch/
+*.log
+
+# third-party sources are restored from baselines/README.md, never committed
+baselines/*/
+!baselines/README.md
+
+# checkpoints / weights
+*.pth
+*.pt
+# ...except the released seed-42 checkpoint (30 MB): tracked so that a clone can
+# evaluate the paper numbers straight away. See checkpoints/model_180.sha256.
+!checkpoints/
+!checkpoints/*.pth
+*.ckpt
+*.onnx
+*.safetensors
+
+# python
+__pycache__/
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.mypy_cache/
+.ipynb_checkpoints/
+.venv/

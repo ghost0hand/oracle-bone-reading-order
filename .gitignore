@@ -110,5 +110,15 @@ logs/
 *.tar.gz
 *.tgz
 
+# ---- annotation tool: local project data stays local ----
 backend/projects/*/images/
+backend/projects/*
 data.json
+
+# ---- demo assets (large screen recordings) ----
+video_demo/
+
+# ---- GRMT: the released checkpoint is tracked on purpose (30 MB) so that
+# ---- `bash scripts/eval_pretrained.sh` works right after a clone.
+!grmt/checkpoints/
+!grmt/checkpoints/*.pth

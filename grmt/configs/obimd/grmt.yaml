@@ -1,0 +1,68 @@
+data:
+  name: obimd
+  raw: datas/raw/data.json
+  split: datas/splits/seed42.json
+  num_workers: 8
+  test_size: 0.1
+
+model:
+  name: grmt
+  d_model: 256
+  nhead: 16
+  local_layers: 8
+  dim_feedforward: 512
+  num_root_slots: 32
+  moe_num_experts: 1
+  structure_extra_module: geom
+  use_root_slot: true
+  use_geom_attn: true
+  use_prev_link: true
+  use_head_group: true
+  use_slot_link_bias: true
+
+train:
+  seed: 42
+  epochs: 200
+  batch_size: 128
+  lr: 1.0e-4
+  weight_decay: 1.0e-4
+  top_k: 10
+  device: cuda:0
+  eval_every: 20
+  select_metric: link_f1   # same criterion as the paper's training-time selection
+  early_stop_patience: 5
+  use_lr_scheduler: true
+  scheduler_factor: 0.5
+  scheduler_patience: 2
+  min_lr: 1.0e-6
+  consistency_weight: 0.5
+  head_loss_weight: 1.0
+  prev_link_weight: 1.0
+  head_group_weight: 0.05
+  slot_diversity_weight: 0.01
+  slot_load_balance_weight: 0.01
+  moe_route_weight: 0.0
+  adj_matrix_weight: 0.0
+  head_pointer_weight: 0.0
+  adj_matrix_max_pairs: 4096
+  resplit_train_size: null
+
+eval:
+  # loop used by scripts/eval_obimd_grmt.sh and by the final re-eval after training
+  decode_mode: beam
+  beam_width: 8
+  beam_max_candidates: 8
+  top_k: 10
+  head_ptr_weight: 0.0
+  min_nodes_for_eval: 2
+  bucket_size: 5
+  smoke_batches: 4
+  # cheaper protocol used inside the training loop (paper used greedy for selection)
+  during_training:
+    decode_mode: greedy
+    top_k: 10
+  final:
+    decode_mode: beam
+    beam_width: 8
+    beam_max_candidates: 8
+    top_k: 10
