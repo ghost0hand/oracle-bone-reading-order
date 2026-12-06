@@ -92,9 +92,10 @@ predictions under `grmt/runs/`.
 
 ### Data
 
-OBIMD is distributed by its authors and is not included here. Put `data.json` at
-`grmt/datas/raw/data.json` (schema in [`grmt/datas/README.md`](grmt/datas/README.md));
-the split file is already committed.
+OBIMD is available at [🤗 KLOBIP/OBIMD](https://huggingface.co/datasets/KLOBIP/OBIMD)
+and is not included here. Put `data.json` at `grmt/datas/raw/data.json` (schema
+in [`grmt/datas/README.md`](grmt/datas/README.md)); the split file is already
+committed.
 
 ---
 
@@ -114,11 +115,11 @@ structural constraints, and export the corrected forest in the same schema as
 > **Detector weights are not included.** Pre-annotation needs the two YOLO
 > checkpoints `rubbingdet/weights/stage1_best.pt` and `stage2_tapian.pt`
 > (~130 MB each), so they are not tracked in git; `ultralytics` is required as
-> well (`pip install ultralytics`). Train them on the OBIMD detection
-> annotations following the OBIMD repository, then drop them at those paths (or
-> pass `stage1_weights=` / `stage2_weights=` to `RubbingDet`). Without them the
-> tool still starts and manual annotation works; only the *pre-annotate* action
-> is unavailable.
+> well (`pip install ultralytics`). Train them on the OBIMD detection annotations
+> ([🤗 KLOBIP/OBIMD](https://huggingface.co/datasets/KLOBIP/OBIMD)), then drop
+> them at those paths (or pass `stage1_weights=` / `stage2_weights=` to
+> `RubbingDet`). Without them the tool still starts and manual annotation works;
+> only the *pre-annotate* action is unavailable.
 
 - **Projects** — create from an image batch, browse thumbnails, delete.
 - **Pre-annotation** — one click runs detection + reading-order prediction as a draft.

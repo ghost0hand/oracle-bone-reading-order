@@ -88,8 +88,9 @@ python -m pytest tests -q                                       # 单元测试 +
 
 ### 数据
 
-OBIMD 由其作者发布，不在本仓库中。把 `data.json` 放到 `grmt/datas/raw/data.json`
-（字段说明见 [`grmt/datas/README.md`](grmt/datas/README.md)），划分文件已随仓库提交。
+OBIMD 数据集发布在 [🤗 KLOBIP/OBIMD](https://huggingface.co/datasets/KLOBIP/OBIMD)，
+不在本仓库中。把 `data.json` 放到 `grmt/datas/raw/data.json`（字段说明见
+[`grmt/datas/README.md`](grmt/datas/README.md)），划分文件已随仓库提交。
 
 ---
 
@@ -107,9 +108,9 @@ OBIMD 由其作者发布，不在本仓库中。把 `data.json` 放到 `grmt/dat
 > **检测器权重不在仓库里。** 预标注需要两个 YOLO 权重
 > `rubbingdet/weights/stage1_best.pt` 与 `stage2_tapian.pt`（各约 130 MB），体积过大
 > 未随仓库分发，另外还需要 `ultralytics`（`pip install ultralytics`）。请用 OBIMD 的
-> 检测标注、按其仓库的训练方式自行训练，然后放到上述路径（或调用 `RubbingDet` 时传
-> `stage1_weights=` / `stage2_weights=`）。没有权重时工具仍可正常启动、手动标注可用，
-> 只有「预标注」按钮不可用。
+> 检测标注（[🤗 KLOBIP/OBIMD](https://huggingface.co/datasets/KLOBIP/OBIMD)）自行训练，
+> 然后放到上述路径（或调用 `RubbingDet` 时传 `stage1_weights=` / `stage2_weights=`）。
+> 没有权重时工具仍可正常启动、手动标注可用，只有「预标注」按钮不可用。
 
 - **项目** — 用图片批次新建项目、浏览缩略图、删除。
 - **预标注** — 一键执行检测 + 阅读顺序预测，结果存为草稿。

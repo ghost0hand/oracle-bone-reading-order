@@ -53,6 +53,7 @@ python scripts/make_split.py --data datas/raw/data.json --seed 42 \
 
 ## Source
 
-The OBIMD rubbing dataset is distributed by its authors. The model code ships
-without the images or the annotation json; download the dataset from the OBIMD
-release and place `data.json` at `datas/raw/data.json`.
+The OBIMD dataset is released at
+[huggingface.co/datasets/KLOBIP/OBIMD](https://huggingface.co/datasets/KLOBIP/OBIMD).
+The model code ships without the images or the annotation json; download the
+dataset from that release and place `data.json` at `datas/raw/data.json`.

@@ -14,7 +14,9 @@
 ## 权重（不在仓库中）
 
 两个权重各约 130 MB，体积过大，因此**不随仓库分发**，`weights/` 目录下默认是空的。
-请使用 OBIMD 的检测标注，按 OBIMD 仓库提供的训练配置训练出这两个权重，然后放到：
+请使用 OBIMD 的检测标注
+（[huggingface.co/datasets/KLOBIP/OBIMD](https://huggingface.co/datasets/KLOBIP/OBIMD)）
+训练出这两个权重，然后放到：
 
 ```
 rubbingdet/weights/stage1_best.pt
