@@ -113,13 +113,15 @@ structural constraints, and export the corrected forest in the same schema as
 `data.json`.
 
 > **Detector weights are not included.** Pre-annotation runs the YOLO detector in
-> [`rubbingdet/`](rubbingdet), and its weights are not tracked in git
-> (`ultralytics` is required: `pip install ultralytics`). Train the detector with
-> the object-detection task of
-> [libang1991/OBIMD](https://github.com/libang1991/OBIMD/tree/main/tasks/object_detection)
-> and place the weights where `RubbingDet` expects them (see
-> [`rubbingdet/README.md`](rubbingdet/README.md)). Without them the tool still
-> starts and manual annotation works; only *pre-annotate* is unavailable.
+> [`rubbingdet/`](rubbingdet); `ultralytics` is required
+> (`pip install ultralytics`). Download the pre-trained weights from
+> [Google Drive](https://drive.google.com/file/d/1_7p19cY2NT4a0jmKgf_ND1YHN1iUZnRu/view?usp=sharing)
+> and unpack them into `rubbingdet/weights/` — the `gdown` command and a sha256
+> check are in [`rubbingdet/README.md`](rubbingdet/README.md) — or train the
+> detector yourself with the object-detection task of
+> [libang1991/OBIMD](https://github.com/libang1991/OBIMD/tree/main/tasks/object_detection).
+> Without the weights the tool still starts and manual annotation works; only
+> *pre-annotate* is unavailable.
 
 - **Projects** — create from an image batch, browse thumbnails, delete.
 - **Pre-annotation** — one click runs detection + reading-order prediction as a draft.

@@ -106,11 +106,12 @@ OBIMD 数据集发布在 [🤗 KLOBIP/OBIMD](https://huggingface.co/datasets/KLO
 人工标注、校验结构约束，并按与 `data.json` 相同的 schema 导出修正后的森林。
 
 > **检测器权重不在仓库里。** 预标注调用 [`rubbingdet/`](rubbingdet) 中的 YOLO
-> 检测器，其权重未随仓库分发（另需 `pip install ultralytics`）。用
+> 检测器，需要 `pip install ultralytics`。预训练权重可从
+> [Google Drive](https://drive.google.com/file/d/1_7p19cY2NT4a0jmKgf_ND1YHN1iUZnRu/view?usp=sharing)
+> 下载并解压到 `rubbingdet/weights/`（`gdown` 命令与 sha256 校验见
+> [`rubbingdet/README.md`](rubbingdet/README.md)）；也可以自己用
 > [libang1991/OBIMD](https://github.com/libang1991/OBIMD/tree/main/tasks/object_detection)
-> 的目标检测任务训练，然后按 `RubbingDet` 期望的位置放置权重（见
-> [`rubbingdet/README.md`](rubbingdet/README.md)）。没有权重时工具仍可正常启动、手动标注
-> 可用，只有「预标注」按钮不可用。
+> 的目标检测任务训练。没有权重时工具仍可正常启动、手动标注可用，只有「预标注」按钮不可用。
 
 - **项目** — 用图片批次新建项目、浏览缩略图、删除。
 - **预标注** — 一键执行检测 + 阅读顺序预测，结果存为草稿。
