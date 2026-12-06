@@ -122,3 +122,6 @@ video_demo/
 # ---- `bash scripts/eval_pretrained.sh` works right after a clone.
 !grmt/checkpoints/
 !grmt/checkpoints/*.pth
+
+# ---- camera-ready manuscript sources: kept local, never pushed ----
+Reading_Order_Recovery_AAAI_Camera_Ready/

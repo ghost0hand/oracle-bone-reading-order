@@ -1,0 +1,72 @@
+cff-version: 1.2.0
+message: "If you use GRMT or the annotation toolkit, please cite the AAAI 2027 paper below."
+title: "Recovering Textual Structures of Oracle Bone Inscriptions via Geometry-Aware Relation Modeling"
+abstract: >-
+  Reference implementation, released checkpoint and annotation interface for
+  geometry-aware reading-order recovery on oracle bone rubbings. Sentence
+  grouping and reading-order recovery are cast as graph-structured prediction:
+  geometry-aware global attention, a root-slot module and bidirectional link
+  prediction recover a directed reading forest from unordered character
+  instances.
+version: 1.0.0
+date-released: "2026-12-07"
+license: MIT
+repository-code: "https://github.com/ghost0hand/oracle-bone-reading-order"
+authors:
+  - family-names: "Ding"
+    given-names: "Zengmao"
+    affiliation: "Anyang Normal University"
+  - family-names: "Yang"
+    given-names: "Jing"
+    affiliation: "Anyang Normal University"
+  - family-names: "Li"
+    given-names: "Qiang"
+    affiliation: "Anyang Normal University"
+  - family-names: "Xing"
+    given-names: "Yuhang"
+    affiliation: "Anyang Normal University"
+  - family-names: "Li"
+    given-names: "Bang"
+    affiliation: "Anyang Normal University; East China Normal University"
+    email: "libang@aynu.edu.cn"
+  - family-names: "Gao"
+    given-names: "Feng"
+    affiliation: "Anyang Normal University"
+  - family-names: "Liu"
+    given-names: "Yongge"
+    affiliation: "Anyang Normal University"
+  - family-names: "Yan"
+    given-names: "Xin"
+    affiliation: "Beijing University of Posts and Telecommunications"
+  - family-names: "Zhang"
+    given-names: "Xia"
+    affiliation: "Beijing University of Posts and Telecommunications"
+  - family-names: "Jin"
+    given-names: "Taisong"
+    affiliation: "Xiamen University"
+preferred-citation:
+  type: conference-paper
+  title: "Recovering Textual Structures of Oracle Bone Inscriptions via Geometry-Aware Relation Modeling"
+  authors:
+    - family-names: "Ding"
+      given-names: "Zengmao"
+    - family-names: "Yang"
+      given-names: "Jing"
+    - family-names: "Li"
+      given-names: "Qiang"
+    - family-names: "Xing"
+      given-names: "Yuhang"
+    - family-names: "Li"
+      given-names: "Bang"
+    - family-names: "Gao"
+      given-names: "Feng"
+    - family-names: "Liu"
+      given-names: "Yongge"
+    - family-names: "Yan"
+      given-names: "Xin"
+    - family-names: "Zhang"
+      given-names: "Xia"
+    - family-names: "Jin"
+      given-names: "Taisong"
+  collection-title: "Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)"
+  year: 2027

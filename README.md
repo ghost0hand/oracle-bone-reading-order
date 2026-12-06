@@ -1,132 +1,185 @@
-[中文](README.zh.md) | **English**
+<div align="center">
 
-# Oracle Bone Reading Order Prediction
+# Recovering Textual Structures of Oracle Bone Inscriptions<br/>via Geometry-Aware Relation Modeling
 
-A system combining YOLO object detection with Graph Neural Networks (GNNs) to detect characters and predict reading order from oracle bone rubbing images.
+**AAAI 2027** &nbsp;·&nbsp; Official code release
 
-## Features
+<!-- badges -->
+[![AAAI 2027](https://img.shields.io/badge/AAAI-2027-1F3A5F?style=flat-square)](https://aaai.org/)
+[![Python](https://img.shields.io/badge/Python-3.9%2B-2F5AA0?style=flat-square&logo=python&logoColor=white)](#)
+[![PyTorch](https://img.shields.io/badge/PyTorch-2.0%2B-EE4C2C?style=flat-square&logo=pytorch&logoColor=white)](https://pytorch.org/)
+[![PyTorch Geometric](https://img.shields.io/badge/PyG-2.3%2B-3C2179?style=flat-square)](https://pytorch-geometric.readthedocs.io/)
+[![License](https://img.shields.io/badge/License-MIT-2E7D32?style=flat-square)](LICENSE)
 
-- **Rubbing Character Detection**: YOLO-based RubbingDet detector for automatically locating character bounding boxes and sentence groups on oracle bone rubbings
-- **Reading Order Prediction**: Multiple GNN architectures (V1-V5, GCN, GAT, SAGE, GIN, GPS, etc.) for predicting character reading order chains
-- **Autoregressive Pointer Decoding**: Transformer-based autoregressive pointer decoder for chain-by-chain reading order prediction
-- **Annotation Backend**: FastAPI backend supporting project management, image upload, annotation CRUD, and batch pre-annotation tasks
-- **Annotation UI**: React + TypeScript interactive annotation workspace with visual reading order editing
-- **Training & Evaluation Pipeline**: Configurable experiment pipeline with multi-metric evaluation and visual comparison
-- **End-to-End Visualization**: 4-panel comparison (original / YOLO detections / predicted order / ground truth)
+Zengmao Ding<sup>1</sup> &nbsp;·&nbsp; Jing Yang<sup>1</sup> &nbsp;·&nbsp; Qiang Li<sup>1</sup> &nbsp;·&nbsp; Yuhang Xing<sup>1</sup> &nbsp;·&nbsp;
+Bang Li<sup>1,2</sup> &nbsp;·&nbsp; Feng Gao<sup>1</sup> &nbsp;·&nbsp; Yongge Liu<sup>1</sup> &nbsp;·&nbsp;
+Xin Yan<sup>4</sup> &nbsp;·&nbsp; Xia Zhang<sup>4</sup> &nbsp;·&nbsp; Taisong Jin<sup>3</sup>
 
-## System Architecture
+<sup>1</sup> Anyang Normal University &nbsp;·&nbsp; <sup>2</sup> East China Normal University
+&nbsp;·&nbsp; <sup>3</sup> Xiamen University &nbsp;·&nbsp; <sup>4</sup> Beijing University of Posts and Telecommunications
 
-```
-Browser (React + Vite)
-    ↓ HTTP API
-FastAPI Backend
-    ├── Project / Image / Annotation CRUD
-    ├── Pre-annotation Service (YOLO → GNN)
-    └── Async Task Management
-         ├── rubbingdet/   (YOLO detector)
-         └── seqgnn/       (GNN models)
-               ├── models/     (13 architectures)
-               ├── ar_pointer/ (autoregressive pointer decoder)
-               └── training/   (loss functions)
-```
+[**Code + checkpoint**](grmt) &nbsp;·&nbsp;
+[**Annotation toolkit**](#annotation-toolkit) &nbsp;·&nbsp;
+[**Citation**](#citation) &nbsp;·&nbsp;
+[**中文**](README.zh.md)
 
-### Pipeline
+<!-- TODO: add the paper link (arXiv / proceedings PDF) once it is available. -->
 
-1. **Upload rubbings** → Images uploaded via frontend, stored on backend
-2. **Trigger pre-annotation** → Backend asynchronously runs YOLO detection + GNN reading order prediction
-3. **Human verification** → Annotators review, modify, and save predictions via the annotation UI
-4. **Export / Train** → Annotated data exported for training and evaluation pipelines
+</div>
 
-## Tech Stack
+---
 
-| Layer | Technology |
-|---|---|
-| Frontend | React 19, TypeScript 6, Vite 8, Tailwind CSS 4, React Router |
-| Backend | Python 3.11+, FastAPI, Uvicorn, Pydantic |
-| Detection | YOLO (RubbingDet) |
-| Sequence Model | PyTorch, PyTorch Geometric, GNN (GCN/GAT/SAGE/GIN/GPS/V5, etc.) |
-| Tools | CUDA auto-detection, thread-safe model caching, async task scheduling |
+This is the official code release for our AAAI 2027 paper on recovering sentence
+groups and reading order from oracle bone rubbings. The paper proposes **GRMT**,
+which predicts a reading forest over unordered character instances; this
+repository ships the reference implementation, the released checkpoint, the
+frozen split, and the annotation / inspection interface used in the paper.
 
-## Quick Start
+<div align="center">
+<img src="docs/figures/fig_framework.png" alt="GRMT framework"/>
+<br/>
+<sub><i>Method overview — see the paper for the full formulation.</i></sub>
+</div>
 
-### One-Click Start (Windows)
+---
 
-```bat
-start.bat
-```
+## Demo
 
-This uses [PM2](https://pm2.keymetrics.io/) to run both services concurrently. It automatically installs PM2 and npm dependencies if missing.
+<div align="center">
+<img src="docs/media/grmt_demo_preview.gif" alt="GRMT demo preview"/>
+<br/>
+<sub><i>Detector scan → sentence heads and reading-order links (first 30 s).</i></sub>
+</div>
 
-### Manual Start
+Full 87-second 1080p recording:
+[`docs/media/grmt_demo_1080p.mp4`](docs/media/grmt_demo_1080p.mp4).
 
-**Backend:**
+---
+
+## What's inside
+
+| Component | Path |
+|:--|:--|
+| GRMT reference implementation | [`grmt/`](grmt) |
+| Released checkpoint (seed 42, 30 MB) | [`grmt/checkpoints/model_180.pth`](grmt/checkpoints/model_180.pth) |
+| Frozen split | [`grmt/datas/splits/seed42.json`](grmt/datas/splits/seed42.json) |
+| Annotation backend | [`backend/`](backend) |
+| Annotation frontend | [`frontend/`](frontend) |
+| Character detector | [`rubbingdet/`](rubbingdet) |
+| Baselines | [`seqgnn/`](seqgnn) |
+
+---
+
+## Quick start
+
+### GRMT (code + checkpoint)
+
 ```bash
-cd backend
+cd grmt
 pip install -r requirements.txt
-python main.py
+
+bash scripts/eval_pretrained.sh                                 # evaluate the released checkpoint
+bash scripts/train_obimd_grmt.sh configs/obimd/grmt.yaml 42     # train from scratch
+python -m pytest tests -q                                       # unit + smoke tests
 ```
 
-Server runs at `http://localhost:8000` by default.
+Python ≥ 3.9; evaluation and tests run on CPU, training wants a CUDA GPU. All
+hyperparameters live in [`grmt/configs/obimd/grmt.yaml`](grmt/configs/obimd/grmt.yaml),
+and every run writes its config snapshot, log, metrics, checkpoint and
+predictions under `grmt/runs/`.
 
-**Frontend:**
+### Data
+
+OBIMD is distributed by its authors and is not included here. Put `data.json` at
+`grmt/datas/raw/data.json` (schema in [`grmt/datas/README.md`](grmt/datas/README.md));
+the split file is already committed.
+
+---
+
+## Annotation toolkit
+
+<div align="center">
+<img src="docs/figures/fig_annotation_ui.png" alt="Annotation interface"/>
+<br/>
+<sub><i>Reading-order annotation and inspection interface.</i></sub>
+</div>
+
+The interface from the paper's supplementary material: correct boxes and labels,
+create or modify directed chains, compare predictions with annotations, validate
+structural constraints, and export the corrected forest in the same schema as
+`data.json`.
+
+- **Projects** — create from an image batch, browse thumbnails, delete.
+- **Pre-annotation** — one click runs detection + reading-order prediction as a draft.
+- **Editing** — add / move / resize / delete boxes, edit chain order, undo / redo.
+- **Characters** — searchable dropdown driven by `字头.json` and `render_rules/`.
+
 ```bash
-cd frontend
-npm install
-npm run dev
+pip install -r backend/requirements.txt
+
+start.bat                                   # Windows: PM2 starts both services
+python backend/main.py                      # API + docs: http://localhost:8800/docs
+cd frontend && npm install && npm run dev    # UI: http://localhost:5173
 ```
 
-Frontend runs at `http://localhost:5173` by default.
+<details>
+<summary><b>API surface</b></summary>
 
-## Project Structure
+| Endpoint | Purpose |
+|:--|:--|
+| `GET/POST/DELETE /api/projects` | list, create and delete projects |
+| `GET /api/projects/{id}/images` | image list with annotation status |
+| `GET/PUT /api/images/{id}/{file}/annotations` | read and save one annotation |
+| `POST /api/projects/{id}/preannotate` | start a pre-annotation task |
+| `GET /api/tasks/{task_id}` | poll task progress and errors |
+
+</details>
+
+---
+
+## Repository layout
 
 ```
-├── backend/               # FastAPI backend
-│   ├── main.py            # Entry point, route registration, CORS
-│   ├── config.py          # Configuration (paths, model params, server settings)
-│   ├── routers/           # API routes (projects/images/annotations/tasks/characters)
-│   ├── services/          # Business logic (preannotation_service bridges YOLO + GNN)
-│   ├── schemas/           # Pydantic data models
-│   └── requirements.txt
-├── frontend/              # React frontend
-│   ├── src/
-│   │   ├── App.tsx        # Router entry
-│   │   ├── pages/         # ProjectListPage / ImageBrowserPage / AnnotationWorkspace
-│   │   ├── components/    # UI components (AnnotationCanvas, CanvasToolbar, etc.)
-│   │   ├── api/           # API client
-│   │   ├── stores/        # State management (annotationStore)
-│   │   └── hooks/         # Custom hooks (auto-save, undo/redo)
-│   └── package.json
-├── seqgnn/                # GNN sequence prediction model package
-│   ├── models/            # 13 model architecture implementations (V1-V5, GCN, GAT, SAGE, GIN, GPS, etc.)
-│   ├── ar_pointer/        # Autoregressive pointer decoder (ARPointerForestModel)
-│   ├── training/          # Training loss functions
-│   └── cli_args.py        # Shared CLI arguments
-├── rubbingdet/            # YOLO rubbing character detector
-├── utils/                 # Utility functions
-│   ├── dataset.py         # PyTorch Geometric dataset loader
-│   ├── graph_struct.py    # Graph structure and chain encoding utilities
-│   └── data_aug.py        # Data augmentation
-├── experiment_pipeline.py # Training/evaluation experiment pipeline
-├── eval.py                # Comprehensive evaluation suite
-├── visual_pipeline.py     # End-to-end visualization pipeline
-└── model_eval_visual.py   # Model evaluation visualization script
+.
+├── grmt/                  # GRMT: model, training, evaluation, decoding, checkpoint
+│   ├── configs/obimd/     # configuration
+│   ├── datas/             # data schema + frozen split (raw json not committed)
+│   ├── scripts/           # train / eval / pretrained-eval / split generator
+│   ├── src/               # models, utils (dataset, decode, metrics), train, eval
+│   ├── checkpoints/       # released seed-42 checkpoint + sha256
+│   ├── tests/             # metric unit tests + smoke test
+│   └── history/           # experiment cards
+├── backend/               # annotation API (FastAPI)
+├── frontend/              # annotation UI (React + TS + Vite)
+├── rubbingdet/            # character detector for pre-annotation
+├── seqgnn/                # baseline sequence models + AR-Pointer
+├── utils/                 # dataset / graph-structure helpers for seqgnn
+├── render_rules/          # glyph rendering rules and fonts for 字头.json
+├── docs/figures/          # README figures (+ exporter)
+├── eval.py, experiment_pipeline.py, visual_pipeline.py, model_eval_visual.py
+├── start.bat, stop.bat, ecosystem.config.js
+└── 字头.json               # character-id → display-form table
 ```
 
-## Model Architectures
+---
 
-13 model architectures available via the `build_model_by_name` factory:
+## Citation
 
-- **V1-V4**: Early prototype models
-- **V5 (GRME-Fomer)**: State-of-the-art Graph-Regularized Multi-Expert Former with root slot attention, geometric awareness, and MoE routing
-- **GCN / GAT / GATv2 / SAGE / GIN / MLP / DeepSet**: Classic GNN baselines
-- **EdgeTransformer / GPSLite**: Graph Transformer variants
-- **ARPointerForestModel**: Autoregressive pointer decoder (alternative decoding paradigm)
+```bibtex
+@inproceedings{ding2027grmt,
+  title     = {Recovering Textual Structures of Oracle Bone Inscriptions via
+               Geometry-Aware Relation Modeling},
+  author    = {Ding, Zengmao and Yang, Jing and Li, Qiang and Xing, Yuhang and
+               Li, Bang and Gao, Feng and Liu, Yongge and Yan, Xin and
+               Zhang, Xia and Jin, Taisong},
+  booktitle = {Proceedings of the AAAI Conference on Artificial Intelligence (AAAI)},
+  year      = {2027}
+}
+```
 
-## Data Format
+---
 
-Annotation data is stored as JSON, containing:
-- Character bounding box coordinates and categories
-- Reading order chains (ordered character sequences)
-- Inter-character relationships (predecessor/successor edges)
+## License
 
-See `data.json` (root) and `字头.json`.
+MIT — see [LICENSE](LICENSE). The fonts under `render_rules/fonts/` and the
+OBIMD data remain under their own licences.
