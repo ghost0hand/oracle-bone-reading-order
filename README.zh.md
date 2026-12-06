@@ -44,12 +44,13 @@ Xin Yan<sup>4</sup> &nbsp;·&nbsp; Xia Zhang<sup>4</sup> &nbsp;·&nbsp; Taisong 
 ## 演示
 
 <div align="center">
-<img src="docs/media/grmt_demo_preview.gif" alt="GRMT 演示预览"/>
+<img src="docs/media/grmt_matrix_demo.gif" alt="GRMT 预测矩阵与森林解码"/>
 <br/>
-<sub><i>检测器扫描 → 链首与阅读顺序链接预测（演示前 30 秒）。</i></sub>
+<sub><i>一张测试拓片：正向链接（后继 + <b>EOS</b>）、反向链接（前置 + <b>BOS</b>），
+以及受约束解码恢复出的阅读森林。</i></sub>
 </div>
 
-完整 87 秒 1080p 录屏：
+完整流水线录屏（字形检测 → 阅读顺序）：
 [`docs/media/grmt_demo_1080p.mp4`](docs/media/grmt_demo_1080p.mp4)。
 
 ---

@@ -46,12 +46,13 @@ frozen split, and the annotation / inspection interface used in the paper.
 ## Demo
 
 <div align="center">
-<img src="docs/media/grmt_demo_preview.gif" alt="GRMT demo preview"/>
+<img src="docs/media/grmt_matrix_demo.gif" alt="GRMT prediction matrices and forest decoding"/>
 <br/>
-<sub><i>Detector scan → sentence heads and reading-order links (first 30 s).</i></sub>
+<sub><i>One test page: forward links (successors + <b>EOS</b>), reverse links (predecessors + <b>BOS</b>),
+and the reading forest recovered by constrained decoding.</i></sub>
 </div>
 
-Full 87-second 1080p recording:
+The full pipeline recording (character detection → reading order) is here:
 [`docs/media/grmt_demo_1080p.mp4`](docs/media/grmt_demo_1080p.mp4).
 
 ---
