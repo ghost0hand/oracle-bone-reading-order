@@ -157,7 +157,7 @@ cd frontend && npm install && npm run dev    # 界面：http://localhost:5173
 ├── rubbingdet/            # 预标注使用的字形检测器
 ├── seqgnn/                # 基线序列模型 + AR-Pointer
 ├── utils/                 # seqgnn 使用的数据集 / 图结构工具
-├── render_rules/          # 字头渲染规则与字体
+├── render_rules/          # 字头渲染规则（字体未包含）
 ├── docs/figures/          # README 插图（含导出脚本）
 ├── eval.py、experiment_pipeline.py、visual_pipeline.py、model_eval_visual.py
 ├── start.bat、stop.bat、ecosystem.config.js
@@ -184,5 +184,6 @@ cd frontend && npm install && npm run dev    # 界面：http://localhost:5173
 
 ## 许可
 
-MIT，见 [LICENSE](LICENSE)。`render_rules/fonts/` 下的字体与 OBIMD 数据仍遵循各自的
-许可协议。
+MIT，见 [LICENSE](LICENSE)。`render_rules/rules.json` 用到的字形字体不随仓库分发，
+获取方式见 [`render_rules/README.md`](render_rules/README.md)；OBIMD 数据仍遵循其
+自身协议。

@@ -125,3 +125,6 @@ video_demo/
 
 # ---- camera-ready manuscript sources: kept local, never pushed ----
 Reading_Order_Recovery_AAAI_Camera_Ready/
+
+# ---- glyph fonts are not redistributed (see render_rules/README.md) ----
+render_rules/fonts/*.ttf

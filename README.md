@@ -167,7 +167,7 @@ cd frontend && npm install && npm run dev    # UI: http://localhost:5173
 ├── rubbingdet/            # character detector for pre-annotation
 ├── seqgnn/                # baseline sequence models + AR-Pointer
 ├── utils/                 # dataset / graph-structure helpers for seqgnn
-├── render_rules/          # glyph rendering rules and fonts for 字头.json
+├── render_rules/          # glyph rendering rules (fonts not included)
 ├── docs/figures/          # README figures (+ exporter)
 ├── eval.py, experiment_pipeline.py, visual_pipeline.py, model_eval_visual.py
 ├── start.bat, stop.bat, ecosystem.config.js
@@ -194,5 +194,6 @@ cd frontend && npm install && npm run dev    # UI: http://localhost:5173
 
 ## License
 
-MIT — see [LICENSE](LICENSE). The fonts under `render_rules/fonts/` and the
-OBIMD data remain under their own licences.
+MIT — see [LICENSE](LICENSE). The glyph fonts used by `render_rules/rules.json`
+are not redistributed here; see [`render_rules/README.md`](render_rules/README.md)
+for where to get them. The OBIMD data remains under its own licence.
