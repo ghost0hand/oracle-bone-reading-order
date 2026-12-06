@@ -67,7 +67,7 @@ The full pipeline recording (character detection → reading order) is here:
 | Frozen split | [`grmt/datas/splits/seed42.json`](grmt/datas/splits/seed42.json) |
 | Annotation backend | [`backend/`](backend) |
 | Annotation frontend | [`frontend/`](frontend) |
-| Character detector | [`rubbingdet/`](rubbingdet) |
+| Character detector | [`rubbingdet/`](rubbingdet) — weights not included, train them on OBIMD |
 | Baselines | [`seqgnn/`](seqgnn) |
 
 ---
@@ -110,6 +110,15 @@ The interface from the paper's supplementary material: correct boxes and labels,
 create or modify directed chains, compare predictions with annotations, validate
 structural constraints, and export the corrected forest in the same schema as
 `data.json`.
+
+> **Detector weights are not included.** Pre-annotation needs the two YOLO
+> checkpoints `rubbingdet/weights/stage1_best.pt` and `stage2_tapian.pt`
+> (~130 MB each), so they are not tracked in git; `ultralytics` is required as
+> well (`pip install ultralytics`). Train them on the OBIMD detection
+> annotations following the OBIMD repository, then drop them at those paths (or
+> pass `stage1_weights=` / `stage2_weights=` to `RubbingDet`). Without them the
+> tool still starts and manual annotation works; only the *pre-annotate* action
+> is unavailable.
 
 - **Projects** — create from an image batch, browse thumbnails, delete.
 - **Pre-annotation** — one click runs detection + reading-order prediction as a draft.

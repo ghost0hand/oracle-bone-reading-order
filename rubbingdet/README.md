@@ -11,6 +11,20 @@
 - `weights/stage1_best.pt`：第一阶段权重（句子 + 字符）
 - `weights/stage2_tapian.pt`：第二阶段权重（句子局部字符细化）
 
+## 权重（不在仓库中）
+
+两个权重各约 130 MB，体积过大，因此**不随仓库分发**，`weights/` 目录下默认是空的。
+请使用 OBIMD 的检测标注，按 OBIMD 仓库提供的训练配置训练出这两个权重，然后放到：
+
+```
+rubbingdet/weights/stage1_best.pt
+rubbingdet/weights/stage2_tapian.pt
+```
+
+也可以在构造 `RubbingDet` 时用 `stage1_weights=` / `stage2_weights=` 指向其他位置。
+运行前还需要安装 `ultralytics`（`pip install ultralytics`）。没有权重时，标注工具仍可
+启动并手动标注，只有预标注（检测）功能不可用。
+
 ## 快速使用
 
 ```python
