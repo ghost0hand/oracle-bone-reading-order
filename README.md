@@ -147,8 +147,7 @@ cd frontend && npm install && npm run dev    # UI: http://localhost:5173
 │   ├── scripts/           # train / eval / pretrained-eval / split generator
 │   ├── src/               # models, utils (dataset, decode, metrics), train, eval
 │   ├── checkpoints/       # released seed-42 checkpoint + sha256
-│   ├── tests/             # metric unit tests + smoke test
-│   └── history/           # experiment cards
+│   └── tests/             # metric unit tests + smoke test
 ├── backend/               # annotation API (FastAPI)
 ├── frontend/              # annotation UI (React + TS + Vite)
 ├── rubbingdet/            # character detector for pre-annotation

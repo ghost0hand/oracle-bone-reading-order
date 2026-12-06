@@ -26,7 +26,6 @@ src/train/                training entry and epoch loop
 src/eval/                 the single evaluation entry point
 checkpoints/              released seed-42 weights (30 MB) + sha256
 tests/                    metric unit tests + forward/loss/decode smoke test
-history/                  experiment cards (what was run, with which config)
 runs/                     run outputs (gitignored)
 ```
 
@@ -115,10 +114,6 @@ means over seeds.
 - The released config is the full model (all components on). Ablation switches
   are constructor flags in `src/models/grmt.py` and change the forward path only;
   `ABLATION_PRESETS` names the variants used in the paper's ablation table.
-- `history/0001_release_verification.md` records the single-seed check: the
-  released code re-evaluates the checkpoint to S-F1 72.36 (the value recorded for
-  it), and a 40-epoch from-scratch run matches the reference training trajectory
-  within 0.2 pp at epoch 40.
 
 ## Tests
 

@@ -141,8 +141,7 @@ cd frontend && npm install && npm run dev    # 界面：http://localhost:5173
 │   ├── scripts/           # 训练 / 评测 / 预训练权重评测 / 划分生成
 │   ├── src/               # models、utils（数据集、解码、指标）、train、eval
 │   ├── checkpoints/       # 开源 seed-42 权重与 sha256
-│   ├── tests/             # 指标单元测试 + 冒烟测试
-│   └── history/           # 实验卡片
+│   └── tests/             # 指标单元测试 + 冒烟测试
 ├── backend/               # 标注后端（FastAPI）
 ├── frontend/              # 标注前端（React + TS + Vite）
 ├── rubbingdet/            # 预标注使用的字形检测器
