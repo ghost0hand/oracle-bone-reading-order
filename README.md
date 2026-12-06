@@ -112,14 +112,14 @@ create or modify directed chains, compare predictions with annotations, validate
 structural constraints, and export the corrected forest in the same schema as
 `data.json`.
 
-> **Detector weights are not included.** Pre-annotation needs the two YOLO
-> checkpoints `rubbingdet/weights/stage1_best.pt` and `stage2_tapian.pt`
-> (~130 MB each), so they are not tracked in git; `ultralytics` is required as
-> well (`pip install ultralytics`). Train them on the OBIMD detection annotations
-> ([🤗 KLOBIP/OBIMD](https://huggingface.co/datasets/KLOBIP/OBIMD)), then drop
-> them at those paths (or pass `stage1_weights=` / `stage2_weights=` to
+> **Detector weights are not included.** Pre-annotation needs
+> `rubbingdet/weights/stage1_best.pt` and `stage2_tapian.pt` (~130 MB each), so they
+> are not tracked in git; `ultralytics` is required as well
+> (`pip install ultralytics`). Train them with the OBIMD object-detection task
+> ([libang1991/OBIMD · tasks/object_detection](https://github.com/libang1991/OBIMD/tree/main/tasks/object_detection))
+> and drop them at those paths (or pass `stage1_weights=` / `stage2_weights=` to
 > `RubbingDet`). Without them the tool still starts and manual annotation works;
-> only the *pre-annotate* action is unavailable.
+> only *pre-annotate* is unavailable.
 
 - **Projects** — create from an image batch, browse thumbnails, delete.
 - **Pre-annotation** — one click runs detection + reading-order prediction as a draft.

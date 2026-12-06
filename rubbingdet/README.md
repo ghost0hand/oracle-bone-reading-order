@@ -1,22 +1,25 @@
 # rubbingdet
 
-二阶段检测模块，输入 PIL.Image，输出：
+字形检测模块，输入 `PIL.Image`，输出：
 
-- 每个字符的 bbox
-- 每个字符属于哪个 sentence（sentence_id）
+- 每个字的 bbox
+- 每个字属于哪个 sentence（`sentence_id`）
 
 ## 目录结构
 
-- `detector.py`：核心推理代码
-- `weights/stage1_best.pt`：第一阶段权重（句子 + 字符）
-- `weights/stage2_tapian.pt`：第二阶段权重（句子局部字符细化）
+- `detector.py`：推理代码
+- `weights/stage1_best.pt`、`weights/stage2_tapian.pt`：检测权重
 
 ## 权重（不在仓库中）
 
 两个权重各约 130 MB，体积过大，因此**不随仓库分发**，`weights/` 目录下默认是空的。
-请使用 OBIMD 的检测标注
-（[huggingface.co/datasets/KLOBIP/OBIMD](https://huggingface.co/datasets/KLOBIP/OBIMD)）
-训练出这两个权重，然后放到：
+请用 OBIMD 的目标检测任务训练：
+
+```
+https://github.com/libang1991/OBIMD/tree/main/tasks/object_detection
+```
+
+训练完成后把权重放到：
 
 ```
 rubbingdet/weights/stage1_best.pt
