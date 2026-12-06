@@ -46,8 +46,8 @@ Xin Yan<sup>4</sup> &nbsp;·&nbsp; Xia Zhang<sup>4</sup> &nbsp;·&nbsp; Taisong 
 <div align="center">
 <img src="docs/media/grmt_matrix_demo.gif" alt="GRMT 预测矩阵与森林解码"/>
 <br/>
-<sub><i>一张测试拓片：正向链接（后继 + <b>EOS</b>）、反向链接（前置 + <b>BOS</b>），
-以及受约束解码恢复出的阅读森林。</i></sub>
+<sub><i>一张 OBIMD 测试拓片（19 个字形）：甲骨片与字形框、正向链接矩阵（后继 + <b>EOS</b>）、
+反向链接矩阵（前置 + <b>BOS</b>），以及受约束 beam search 恢复出的阅读森林。</i></sub>
 </div>
 
 完整流水线录屏（字形检测 → 阅读顺序）：

@@ -1,11 +1,17 @@
 """Render an animated explainer of GRMT's prediction matrices and forest decoding.
 
 Usage (from the repository root, with the OBIMD json in place):
-    python docs/media/make_matrix_demo.py --page 14
+    python docs/media/make_matrix_demo.py --page 73 \
+        --image-root path/to/obimd/rubbing
 
-The animation walks through one test page: the unordered character nodes, the
-forward link matrix (successors + EOS), the reverse link matrix (predecessors +
-BOS), and the reading forest recovered by constrained decoding.
+The animation walks through one test page: the rubbing with its character boxes,
+the forward link matrix (successors + EOS), the reverse link matrix
+(predecessors + BOS), and the reading forest recovered by constrained decoding.
+
+``--image-root`` is optional: when it contains the page image (e.g.
+``h33299.jpg``), the boxes are drawn on the rubbing itself; otherwise the
+animation falls back to boxes on a blank canvas. The OBIMD images are not part
+of this repository.
 """
 from __future__ import annotations
 
@@ -92,19 +98,27 @@ def _softmax_rows(mat: np.ndarray, n: int) -> np.ndarray:
     return e / e.sum(axis=1, keepdims=True)
 
 
-def render(page_idx: int, out_gif: Path, dump_frames: bool = False) -> None:
+def page_image_name(batch) -> str:
+    """Basename of the rubbing image for this graph (handles str or list)."""
+    fn = getattr(batch, "filename", None)
+    if isinstance(fn, (list, tuple)):
+        fn = fn[0]
+    return Path(str(fn)).name
+
+
+def render(page_idx: int, out_gif: Path, image_root: Path | None = None,
+           dump_frames: bool = False) -> None:
     import matplotlib
 
     matplotlib.use("Agg")
     import matplotlib.patches as mpatches
+    import matplotlib.patheffects as pe
     import matplotlib.pyplot as plt
     from matplotlib.patches import FancyArrowPatch
     from PIL import Image
 
     cfg, loader, encoder, model = load_everything()
-    batch = loader.dataset[page_idx]
-    batch = batch.to("cpu")
-    # rebuild a single-graph Batch
+    batch = loader.dataset[page_idx].to("cpu")
     from torch_geometric.data import Batch
 
     if not hasattr(batch, "batch"):
@@ -112,12 +126,42 @@ def render(page_idx: int, out_gif: Path, dump_frames: bool = False) -> None:
     pred = run_page(model, batch, cfg)
     chains = decode(cfg, pred)
 
-    n = pred["mask"].sum().item()
-    n = int(n)
+    n = int(pred["mask"].sum())
     fwd = _softmax_rows(pred["link_logits"].numpy(), n)
     rev = _softmax_rows(pred["prev_logits"].numpy(), n) if pred["prev_logits"] is not None else None
     head_p = torch.sigmoid(pred["head_logits"].flatten()[:n]).numpy()
     boxes = pred["bbox_px"].numpy()[:n]
+
+    # optional rubbing image behind the boxes
+    image = None
+    if image_root is not None:
+        name = page_image_name(batch)
+        path = Path(image_root) / name
+        if path.exists():
+            image = Image.open(path).convert("L")
+            print(f"image: {path} ({image.size[0]}x{image.size[1]})")
+    bright = image is not None
+    fwd_color = "#38BDF8" if bright else FWD_COLOR
+    rev_color = "#F59E0B" if bright else REV_COLOR
+    palette = ["#38BDF8", "#FB923C", "#4ADE80", "#C084FC"] if bright else CHAIN_COLORS
+
+    if image is not None:
+        img_w, img_h = image.size
+        # frame the inscribed area: keeps the fragment, drops the plate caption
+        bx0 = (boxes[:, 0] - boxes[:, 2] / 2).min()
+        bx1 = (boxes[:, 0] + boxes[:, 2] / 2).max()
+        by0 = (boxes[:, 1] - boxes[:, 3] / 2).min()
+        by1 = (boxes[:, 1] + boxes[:, 3] / 2).max()
+        mx, my = 0.05 * (bx1 - bx0), 0.05 * (by1 - by0)
+        xmin, xmax = max(0.0, bx0 - mx), min(float(img_w), bx1 + mx)
+        ymin, ymax = max(0.0, by0 - my), min(float(img_h), by1 + my)
+    else:
+        img_w = img_h = 0
+        xmin = (boxes[:, 0] - boxes[:, 2] / 2).min()
+        xmax = (boxes[:, 0] + boxes[:, 2] / 2).max()
+        ymin = (boxes[:, 1] - boxes[:, 3] / 2).min()
+        ymax = (boxes[:, 1] + boxes[:, 3] / 2).max()
+    span = max(xmax - xmin, ymax - ymin, 1.0)
 
     succ = fwd[:, :n].argmax(axis=1)
     succ_is_eos = fwd[:, n] > fwd[:, :n].max(axis=1)
@@ -126,19 +170,15 @@ def render(page_idx: int, out_gif: Path, dump_frames: bool = False) -> None:
 
     row_labels = [f"n{i}" for i in range(n)]
     fwd_cols = [f"n{i}" for i in range(n)] + ["EOS"]
-    rev_cols = ["n0"] + [f"n{i}" for i in range(1, n)] + ["BOS"]
+    rev_cols = [f"n{i}" for i in range(n)] + ["BOS"]
 
-    # node positions (flip y so the layout matches the rubbing)
     cx, cy, w, h = boxes[:, 0], boxes[:, 1], boxes[:, 2], boxes[:, 3]
-    xmin, xmax = (cx - w / 2).min(), (cx + w / 2).max()
-    ymin, ymax = (cy - h / 2).min(), (cy + h / 2).max()
-    span = max(xmax - xmin, ymax - ymin, 1.0)
 
-    fig = plt.figure(figsize=(13.0, 6.4), facecolor="white")
-    ax_l = fig.add_axes([0.03, 0.10, 0.40, 0.80])
-    ax_f = fig.add_axes([0.50, 0.55, 0.26, 0.38])
-    ax_r = fig.add_axes([0.50, 0.09, 0.26, 0.36])
-    ax_txt = fig.add_axes([0.775, 0.08, 0.220, 0.86])
+    fig = plt.figure(figsize=(7.6, 6.6), facecolor="white")
+    ax_l = fig.add_axes([0.0, 0.015, 0.30, 0.90])
+    ax_f = fig.add_axes([0.325, 0.54, 0.305, 0.40])
+    ax_r = fig.add_axes([0.325, 0.07, 0.305, 0.40])
+    ax_txt = fig.add_axes([0.645, 0.05, 0.345, 0.92])
     for a in (ax_l, ax_txt):
         a.axis("off")
     ax_txt.set_xlim(0, 1)
@@ -153,51 +193,68 @@ def render(page_idx: int, out_gif: Path, dump_frames: bool = False) -> None:
                     title="Reading forest", heads=None, tails=None):
         ax_l.clear()
         ax_l.axis("off")
-        ax_l.set_xlim(xmin - 0.12 * span, xmax + 0.12 * span)
-        ax_l.set_ylim(ymax + 0.12 * span, ymin - 0.12 * span)
+        if image is not None:
+            ax_l.imshow(image, cmap="gray", extent=(0, img_w, img_h, 0), zorder=1)
+            ax_l.set_xlim(xmin, xmax)
+            ax_l.set_ylim(ymax, ymin)
+        else:
+            ax_l.set_xlim(xmin - 0.12 * span, xmax + 0.12 * span)
+            ax_l.set_ylim(ymax + 0.12 * span, ymin - 0.12 * span)
         ax_l.set_title(title, fontsize=11.5, color=INK, pad=6)
+
         for i in range(n):
             if color_mode and i in chain_of:
-                face = "white"
-                edge = CHAIN_COLORS[chain_of[i][0] % len(CHAIN_COLORS)]
-                tc = INK
-                lw = 2.6
+                edge = palette[chain_of[i][0] % len(palette)]
+                lw = 3.0
             else:
-                face, edge, tc, lw = "white", "#9AA8B8", MUTED, 1.2
+                edge, lw = ("#FDE047" if bright else "#9AA8B8"), 1.6
             ax_l.add_patch(mpatches.Rectangle(
                 (cx[i] - w[i] / 2, cy[i] - h[i] / 2), w[i], h[i],
-                facecolor=face, edgecolor=edge, lw=lw, alpha=0.95, zorder=3))
-            ax_l.text(cx[i], cy[i], f"n{i}", ha="center", va="center",
-                      fontsize=9, color=tc, fontweight="bold", zorder=4)
+                facecolor="none", edgecolor=edge, lw=lw, alpha=0.95, zorder=3))
+            ax_l.annotate(
+                f"n{i}", xy=(cx[i] - w[i] / 2, cy[i] - h[i] / 2), xytext=(3, -3),
+                textcoords="offset points", fontsize=6.8, fontweight="bold",
+                color="white" if bright else MUTED, ha="left", va="top", zorder=6,
+                bbox=dict(boxstyle="round,pad=0.10", fc="black" if bright else "white",
+                          ec="none", alpha=0.55 if bright else 0.8),
+            )
         for (src, dst) in edges_to_show:
-            x1, y1 = cx[src], cy[src]
-            bend = 0.16 if abs(x1 - cx[dst]) < 0.35 * span else 0.10
-            color = (CHAIN_COLORS[chain_of.get(src, (0, 0))[0] % len(CHAIN_COLORS)]
-                     if color_mode else FWD_COLOR)
-            ax_l.add_patch(FancyArrowPatch(
-                (x1, y1), (cx[dst], cy[dst]),
-                arrowstyle="-|>", mutation_scale=14, lw=2.2 if color_mode else 1.6,
-                color=color, connectionstyle=f"arc3,rad={bend}", zorder=5, alpha=alpha))
+            color = (palette[chain_of.get(src, (0, 0))[0] % len(palette)]
+                     if color_mode else fwd_color)
+            patch = FancyArrowPatch(
+                (cx[src], cy[src]), (cx[dst], cy[dst]),
+                arrowstyle="-|>", mutation_scale=15, lw=2.4 if color_mode else 1.9,
+                color=color, connectionstyle="arc3,rad=0.12", zorder=5, alpha=alpha)
+            if bright:
+                patch.set_path_effects([pe.withStroke(linewidth=4.0, foreground="white", alpha=0.55)])
+            ax_l.add_patch(patch)
         if show_badges:
             heads = is_head if heads is None else heads
             tails = succ_is_eos if tails is None else tails
+            pad_y = 0.06 * (ymax - ymin)
             for i in range(n):
                 x0, y0 = cx[i] - w[i] / 2, cy[i] - h[i] / 2
                 x1, y1 = cx[i] + w[i] / 2, cy[i] + h[i] / 2
                 if heads[i]:
-                    ax_l.annotate("BOS", xy=(x0, y0), xytext=(-5, 7),
-                                  textcoords="offset points", fontsize=7.8,
-                                  color=REV_COLOR, fontweight="bold",
-                                  ha="right", va="bottom", zorder=7,
+                    inside = y0 - pad_y < ymin
+                    ax_l.annotate("BOS", xy=(x0, y0),
+                                  xytext=(3, -3) if inside else (-4, 9),
+                                  textcoords="offset points", fontsize=7.4,
+                                  color=rev_color, fontweight="bold",
+                                  ha="left" if inside else "right",
+                                  va="top" if inside else "bottom", zorder=8,
                                   bbox=dict(boxstyle="round,pad=0.12", fc="white",
-                                            ec="none", alpha=0.85))
+                                            ec="none", alpha=0.9))
                 if tails[i]:
-                    ax_l.annotate("EOS", xy=(x1, y1), xytext=(5, -7),
-                                  textcoords="offset points", fontsize=7.8,
-                                  color=FWD_COLOR, fontweight="bold",
-                                  ha="left", va="top", zorder=7,
+                    inside = y1 + pad_y > ymax
+                    ax_l.annotate("EOS", xy=(x1, y1),
+                                  xytext=(-3, 3) if inside else (4, -9),
+                                  textcoords="offset points", fontsize=7.4,
+                                  color=fwd_color, fontweight="bold",
+                                  ha="right" if inside else "left",
+                                  va="bottom" if inside else "top", zorder=8,
                                   bbox=dict(boxstyle="round,pad=0.12", fc="white",
-                                            ec="none", alpha=0.85))
+                                            ec="none", alpha=0.9))
 
     def draw_matrices(fwd_rows=None, show_rev=False, rev_rows=None,
                       succ_map=None, prev_map=None, argmax_map=None):
@@ -210,8 +267,11 @@ def render(page_idx: int, out_gif: Path, dump_frames: bool = False) -> None:
         # normalise each row by its own maximum: the colour shows *relative*
         # probability inside a row, which is what argmax consumes
         ax_f.imshow(fwd / fwd.max(axis=1, keepdims=True), cmap="Blues", vmin=0, vmax=1)
-        ax_f.set_xticks(range(n + 1)); ax_f.set_xticklabels(fwd_cols, fontsize=9)
-        ax_f.set_yticks(range(n)); ax_f.set_yticklabels(row_labels, fontsize=9)
+        fs = 9 if n <= 12 else 7.4
+        ax_f.set_xticks(range(n + 1)); ax_f.set_xticklabels(fwd_cols, fontsize=fs,
+                                                     rotation=45 if n > 12 else 0,
+                                                     ha="right" if n > 12 else "center")
+        ax_f.set_yticks(range(n)); ax_f.set_yticklabels(row_labels, fontsize=fs)
         ax_f.tick_params(length=0)
         for s in ax_f.spines.values():
             s.set_visible(False)
@@ -230,8 +290,10 @@ def render(page_idx: int, out_gif: Path, dump_frames: bool = False) -> None:
                                                   fill=False, edgecolor="#C0392B", lw=2.2, zorder=7))
         if show_rev and rev is not None:
             ax_r.imshow(rev / rev.max(axis=1, keepdims=True), cmap="Oranges", vmin=0, vmax=1)
-            ax_r.set_xticks(range(n + 1)); ax_r.set_xticklabels(rev_cols, fontsize=9)
-            ax_r.set_yticks(range(n)); ax_r.set_yticklabels(row_labels, fontsize=9)
+            ax_r.set_xticks(range(n + 1)); ax_r.set_xticklabels(rev_cols, fontsize=fs,
+                                                         rotation=45 if n > 12 else 0,
+                                                         ha="right" if n > 12 else "center")
+            ax_r.set_yticks(range(n)); ax_r.set_yticklabels(row_labels, fontsize=fs)
             ax_r.tick_params(length=0)
             for s in ax_r.spines.values():
                 s.set_visible(False)
@@ -268,7 +330,8 @@ def render(page_idx: int, out_gif: Path, dump_frames: bool = False) -> None:
 
     # 1 — unordered nodes
     draw_layout([], title="Character instances")
-    draw_text("1 · Unordered character instances", [
+    draw_matrices()
+    draw_text("1 · Character instances", [
         f"N = {n} boxes + category labels",
         "no sentence grouping,",
         "no reading order",
@@ -278,7 +341,7 @@ def render(page_idx: int, out_gif: Path, dump_frames: bool = False) -> None:
     # 2 — matrices appear
     draw_layout([], title="Character instances")
     draw_matrices(fwd_rows=[])
-    draw_text("2 · Predict relations, not sequences", [
+    draw_text("2 · Predict relations", [
         "forward branch: successor of each node",
         "reverse branch: predecessor of each node",
         "extra columns: EOS / BOS tokens",
@@ -286,20 +349,21 @@ def render(page_idx: int, out_gif: Path, dump_frames: bool = False) -> None:
     ])
     snap(1500)
 
-    # 3 — rows resolved one by one
-    edges = []
-    for i in range(n):
-        dst = n if succ_is_eos[i] else int(succ[i])
-        if dst != n:
-            edges.append((i, dst))
+    # 3 — rows resolved progressively (two rows per frame keeps the GIF light)
+    steps = list(range(2, n + 1, 2))
+    if not steps or steps[-1] != n:
+        steps.append(n)
+    for upto in steps:
+        edges = [(i, int(succ[i])) for i in range(upto) if not succ_is_eos[i]]
         draw_layout(edges, title="Forward links")
-        draw_matrices(fwd_rows=list(range(i + 1)))
-        target = "EOS" if dst == n else f"n{dst}"
+        draw_matrices(fwd_rows=list(range(upto)))
+        last = upto - 1
+        target = "EOS" if succ_is_eos[last] else f"n{int(succ[last])}"
         draw_text("3 · Forward links", [
-            f"row n{i}: argmax = {target}",
-            f"({i + 1}/{n} rows resolved)",
+            f"row n{last}: argmax = {target}",
+            f"({upto}/{n} rows resolved)",
         ])
-        snap(650)
+        snap(520 if n > 14 else 700)
 
     # how many predecessors would the raw argmax assign twice?
     dup = {}
@@ -348,7 +412,7 @@ def render(page_idx: int, out_gif: Path, dump_frames: bool = False) -> None:
                  f"({len(overridden)} row(s) revised)", ""]
     ax_txt.clear(); ax_txt.axis("off")
     ax_txt.set_xlim(0, 1); ax_txt.set_ylim(0, 1)
-    ax_txt.text(0.0, 0.95, "5 · Recovered reading forest", fontsize=11.5,
+    ax_txt.text(0.0, 0.95, "5 · Reading forest", fontsize=11.5,
                 color=INK, fontweight="bold", va="top", ha="left")
     y = 0.84
     for line in body:
@@ -373,8 +437,9 @@ def render(page_idx: int, out_gif: Path, dump_frames: bool = False) -> None:
     plt.close(fig)
 
     imgs = [Image.open(p).convert("RGB") for p in frames]
-    base_w = 1100
+    base_w = 1050
     imgs = [im.resize((base_w, round(im.height * base_w / im.width)), Image.LANCZOS) for im in imgs]
+    imgs = [im.convert("P", palette=Image.ADAPTIVE, colors=64, dither=Image.NONE) for im in imgs]
     imgs[0].save(out_gif, save_all=True, append_images=imgs[1:],
                  duration=durations, loop=0, optimize=True, disposal=2)
     if not dump_frames:
@@ -407,6 +472,24 @@ def find_conflicts(max_pages: int = 400, want: int = 8) -> None:
             print(f"idx={i:4d} n={n} duplicate-predecessor targets={dup} chains={decode(cfg, pred)}")
 
 
+def find_page(min_n: int = 14, max_n: int = 22, want: int = 10,
+              image_root: Path | None = None) -> None:
+    """List test pages with many characters (and an available rubbing image)."""
+    cfg, test_loader, encoder, model = load_everything()
+    shown = 0
+    for i, batch in enumerate(test_loader):
+        n = int(batch.img_bboxs.shape[0])
+        if not (min_n <= n <= max_n):
+            continue
+        name = page_image_name(batch)
+        if image_root is not None and not (image_root / name).exists():
+            continue
+        shown += 1
+        print(f"idx={i:4d} n={n:2d} image={name}")
+        if shown >= want:
+            break
+
+
 def probe(max_pages: int = 400) -> None:
     cfg, test_loader, encoder, model = load_everything()
     print(f"test pages: {len(test_loader.dataset)}")
@@ -426,12 +509,17 @@ if __name__ == "__main__":
     ap.add_argument("--page", type=int, default=14)
     ap.add_argument("--probe", action="store_true")
     ap.add_argument("--find-conflicts", action="store_true")
+    ap.add_argument("--find-page", action="store_true")
+    ap.add_argument("--image-root", default=None)
     ap.add_argument("--dump-frames", action="store_true")
     ap.add_argument("--out", default=str(ROOT / "docs" / "media" / "grmt_matrix_demo.gif"))
     args = ap.parse_args()
-    if args.find_conflicts:
+    if args.find_page:
+        find_page(image_root=Path(args.image_root) if args.image_root else None)
+    elif args.find_conflicts:
         find_conflicts()
     elif args.probe:
         probe()
     else:
-        render(args.page, Path(args.out), dump_frames=args.dump_frames)
+        render(args.page, Path(args.out), image_root=Path(args.image_root) if args.image_root else None,
+               dump_frames=args.dump_frames)

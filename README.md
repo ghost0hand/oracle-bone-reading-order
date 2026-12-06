@@ -48,8 +48,9 @@ frozen split, and the annotation / inspection interface used in the paper.
 <div align="center">
 <img src="docs/media/grmt_matrix_demo.gif" alt="GRMT prediction matrices and forest decoding"/>
 <br/>
-<sub><i>One test page: forward links (successors + <b>EOS</b>), reverse links (predecessors + <b>BOS</b>),
-and the reading forest recovered by constrained decoding.</i></sub>
+<sub><i>One OBIMD test page (19 characters): the rubbing with its character boxes, the forward
+link matrix (successors + <b>EOS</b>), the reverse link matrix (predecessors + <b>BOS</b>), and the
+reading forest recovered by constrained beam search.</i></sub>
 </div>
 
 The full pipeline recording (character detection → reading order) is here:
